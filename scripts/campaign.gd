@@ -24,7 +24,8 @@ func _ready() -> void:
 	bind("surge", KEY_Q)
 	bind("pause", KEY_ESCAPE)
 	var mouse := InputEventMouseButton.new()
-	mouse.button_index = MOUSE_BUTTON_LEFTInputMap.action_add_event("attack", mouse)
+	mouse.button_index = MOUSE_BUTTON_LEFT
+	InputMap.action_add_event("attack", mouse)
 	mobile_controls = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 	load_progress()
 	
@@ -32,7 +33,8 @@ func bind(action: StringName, key: int) -> void:
 	if not InputMap.has_action(action):
 		InputMap.add_action(action)
 		var event := InputEventKey.new()
-		event.physical_keycode = KEY_0InputMap.action_add_event(action, event)
+		event.physical_keycode = key 
+		InputMap.action_add_event(action, event)
 			
 func load_progress() -> void:
 	var config := ConfigFile.new()
@@ -103,12 +105,13 @@ func _apply_audio() -> void:
 func set_option(key: String, value: Variant) -> void:
 	if not DEFAULT_SETTINGS.has(key):
 		return
-		if typeof(value) != typeof(DEFAULT_SETTINGS[key]):
-			return
-			settings[key] = value_sanitize_settings()
-			_apply_audio()
-			settings_changed.emit()
-			save_progress()
+	if typeof(value) != typeof(DEFAULT_SETTINGS[key]):
+		return
+	settings[key] = value
+	_sanitize_settings()
+	_apply_audio()
+	settings_changed.emit()
+	save_progress()
 																						
 func difficulty_multiplier() -> float:
 	return [0.75,1.0,1.22][int(settings.difficulty)]
@@ -154,9 +157,9 @@ func record_run(index: int, results: Dictionary) -> Array:
 						medals[award.id] = true
 						lifetime_score += int(award.points)
 						earned.append(award.duplicate(true))
-						save_progress()
-						progress_changed.emit()
-						return VisualShaderNodeLinearSceneDepth
+					save_progress()
+					progress_changed.emit()
+					return earned
 func awards_for(index: int) -> Array:
 	var result: Array = []
 	for award in ACHIEVEMENTS:
@@ -164,7 +167,7 @@ func awards_for(index: int) -> Array:
 			var item: Dictionary = award.duplicate(true)
 			item["earned"] = medals.has(award.id)
 			result.append(item)
-			return result
+		return result
 func reset_records() -> void:
 	chapter = 0
 	unlocked = 0
@@ -175,7 +178,7 @@ func reset_records() -> void:
 	save_progress()
 	progress_changed.emit()
 																																					
-	const DEFAULT_SETTINGS = {
+const DEFAULT_SETTINGS = {
 		"difficulty": 1,
 		"volume": 0.8,
 		"sensitivity": 1.0,
@@ -190,7 +193,7 @@ func reset_records() -> void:
 		"invert_y": false
 	}
 																																						
-	const ACHIEVEMENTS = [
+const ACHIEVEMENTS = [
 		{
 			"id":"01_complete",
 			"chapter": 0,
@@ -737,13 +740,15 @@ func reset_records() -> void:
 																																																"metric": "complete",
 																																																"threshold": 1,
 																																																"title": "District liberated",
-																																																"detail": "Directorate Tower cleared",ACHIEVEMENTS"zone": "Directorate Tower",
+																																																"detail": "Directorate Tower cleared",
+																																																"zone": "Directorate Tower",
 																																																"points": 460,
 																																																"icon": "relay",
 																																																"accent": "#bb659d"
 																																																},
 																																																{
-																																																	"id": "10_time",ACHIEVEMENTS"chapter": 9,
+																																																	"id": "10_time",
+																																																	"chapter": 9,
 																																																	"metric": "time",
 																																																	"threshold": 328.0,
 																																																	"title": "Fast response",
@@ -754,7 +759,8 @@ func reset_records() -> void:
 																																																	"accent": "#bb659d"
 																																																	},
 																																																	{
-																																																		"id": "10_health",ACHIEVEMENTS"chapter": 9,
+																																																		"id": "10_health",
+																																																		"chapter": 9,
 																																																		"metric": "health",
 																																																		"threshold": 53,
 																																																		"title": "Unbroken",
@@ -765,7 +771,8 @@ func reset_records() -> void:
 																																																		"accent": "#bb659d"
 																																																		},
 																																																		{
-																																																			"id": "10_items",ACHIEVEMENTS"chapter": 9,
+																																																			"id": "10_items",
+																																																			"chapter": 9,
 																																																			"metric": "items",
 																																																			"threshold": 4,
 																																																			"title": "Evidence recovered",
@@ -776,7 +783,8 @@ func reset_records() -> void:
 																																																			"accent": "#bb659d"
 																																																			},
 																																																			{
-																																																				"id": "10_foes",ACHIEVEMENTS"chapter": 9,
+																																																				"id": "10_foes",
+																																																				"chapter": 9,
 																																																				"metric": "foes",
 																																																				"threshold": 6,
 																																																				"title": "Route secured",
@@ -784,10 +792,11 @@ func reset_records() -> void:
 																																																				"zone": "Directorate Tower",
 																																																				"points": 85,
 																																																				"icon": "guardian",
-																																																				"accent; "#bb659d"
+																																																				"accent": "#bb659d"
 																																																				},
 																																																				{
-																																																					"id": "11_complete",ACHIEVEMENTS"chapter": 10,
+																																																					"id": "11_complete",
+																																																					"chapter": 10,
 																																																					"metric": "complete",
 																																																					"threshold": 1,
 																																																					"title": "District liberated",
@@ -798,7 +807,8 @@ func reset_records() -> void:
 																																																					"accent": "#7a9f83"
 																																																					},
 																																																					{
-																																																						"id": "11_time",ACHIEVEMENTS"chapter": 10,
+																																																						"id": "11_time",
+																																																						"chapter": 10,
 																																																						"metric": "time",
 																																																						"threshold": 350.0,
 																																																						"title": "Fast response",
@@ -809,7 +819,8 @@ func reset_records() -> void:
 																																																						"accent": "#7a9f83"
 																																																						},
 																																																						{
-																																																							"id": "11_health",ACHIEVEMENTS"chapter": 10,
+																																																							"id": "11_health",
+																																																							"chapter": 10,
 																																																							"metric": "health",
 																																																							"threshold": 50,
 																																																							"title": "Unbroken",
@@ -820,9 +831,87 @@ func reset_records() -> void:
 																																																							"accent": "#7a9f83"
 																																																							},
 																																																							{
-																																																								"id": "11_items",ACHIEVEMENTS"chapter": 10,
+																																																								"id": "11_items",
+																																																								"chapter": 10,
 																																																								"metric": "items",
 																																																								"threshold": 4,
 																																																								"title": "Evidence recovered",
 																																																								"detail": "Recover every required object.",
-																																																								"zon9
+																																																								"zone": "Mountain Vault",
+																																																								"points": 80,
+																																																								"icon": "archive",
+																																																								"accent": "#7a9f83"
+																																																								},
+																																																								{
+																																																									"id": "11_foes",
+																																																									"chapter": 10,
+																																																									"metric": "foes",
+																																																									"threshold": 7,
+																																																									"title": "Route secured",
+																																																									"detail": "Clear all required guardians.",
+																																																									"zone": "Mountain Vault",
+																																																									"points": 90,
+																																																									"icon": "guardian",
+																																																									"accent": "#7a9f83"
+																																																									},
+																																																									{
+																																																										"id": "12_complete",
+																																																										"chapter": 11,
+																																																										"metric": "complete",
+																																																										"threshold": 1,
+																																																										"title": "District liberated",
+																																																										"detail": "The Resonance Chamber cleared",
+																																																										"zone": "The Resonance Chamber",
+																																																										"points": 540,
+																																																										"icon": "relay",
+																																																										"accent": "#e9b782"
+																																																										},
+																																																										{
+																																																											"id": "12_time",
+																																																											"chapter": 11,
+																																																											"metric": "time",
+																																																											"threshold": 372.0,
+																																																											"title": "Fast response",
+																																																											"detail": "Clear the district within the displayed target time.",
+																																																											"zone": "The Resonance Chamber",
+																																																											"points": 153,
+																																																											"icon": "clock",
+																																																											"accent": "#e9b782"
+																																																											},
+																																																											{
+																																																												"id": "12_health",
+																																																												"chapter": 11,
+																																																												"metric": "health",
+																																																												"threshold": 47,
+																																																												"title": "Unbroken",
+																																																												"detail": "Finish with at least the target health.",
+																																																												"zone": "The Resonance Chamber",
+																																																												"points": 158,
+																																																												"icon": "shield",
+																																																												"accent": "#e9b782"
+																																																												},
+																																																												{
+																																																													"id": "12_items",
+																																																													"chapter": 11,
+																																																													"metric": "items",
+																																																													"threshold": 5,
+																																																													"title": "Evidence recovered",
+																																																													"detail": "Recover every required object.",
+																																																													"zone": "The Resonance Chamber",
+																																																													"points": 85,
+																																																													"icon": "archive",
+																																																													"accent": "#e9b782"
+																																																													},
+																																																													{
+																																																														"id": "12_foes",
+																																																														"chapter": 11,
+																																																														"metric": "foes",
+																																																														"threshold": 7,
+																																																														"title": "Route secured",
+																																																														"detail": "Clear all required guardians.",
+																																																														"zone": "The Resonance Chamber",
+																																																														"points": 95,
+																																																														"icon": "guardian",
+																																																														"accent": "#e9b782"
+																																																														}
+																																																														]
