@@ -28,28 +28,277 @@ func _ready() -> void:
 	mobile_controls = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 	load_progress()
 	
-	func bind(action: StringName, key: int) -> void:
-		if not InputMap.has_action(action):
-			InputMap.add_action(action)
-			var event := InputEventKey.new()
-			event.physical_keycode = KEY_0InputMap.action_add_event(action, event)
+func bind(action: StringName, key: int) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action)
+		var event := InputEventKey.new()
+		event.physical_keycode = KEY_0InputMap.action_add_event(action, event)
 			
-			func load_progress() -> void:
-				var config := ConfigFile.new()
-				if config.load(SAVE_PATH) == OK:
-					unlocked = clampi(int(config.get_value("campaign", "unlocked", 0)), 0, 11)
-					chapter = clampi(int(config.get_value("campaign", "chapter", 0)), 0, unlocked)
-					completed = bool(config.get_value("campaign", "completed", false))
-					var saved_settings: Variant = config.get_value("preferences","values",{})
-					if saved_settings is Dictionary:
-						for key in DEFAULT_SETTINGS:
-							if saved_settings.has(key) and typeof(saved_settings[key]) == typeof(DEFAULT_SETTINGS[key]):
-								settings[key] = saved_settings[key]
-								_sanitize_settings()
-								var stored_records: Variant = config.get_value("records","chapters",{})
-								if stored_records is Dictionary:
-									records = stored_records
-									var stored_medals: Variant = config.get_value("records","medals",{})
-									if stored_medals is Dictionary:
-										medals = stored_medals
-										lifetime_score = maxi(0,int(config.get_value("records","score9
+func load_progress() -> void:
+	var config := ConfigFile.new()
+	if config.load(SAVE_PATH) == OK:
+		unlocked = clampi(int(config.get_value("campaign", "unlocked", 0)), 0, 11)
+		chapter = clampi(int(config.get_value("campaign", "chapter", 0)), 0, unlocked)
+		completed = bool(config.get_value("campaign", "completed", false))
+		var saved_settings: Variant = config.get_value("preferences","values",{})
+		if saved_settings is Dictionary:
+			for key in DEFAULT_SETTINGS:
+				if saved_settings.has(key) and typeof(saved_settings[key]) == typeof(DEFAULT_SETTINGS[key]):
+					settings[key] = saved_settings[key]
+					_sanitize_settings()
+					var stored_records: Variant = config.get_value("records","chapters",{})
+					if stored_records is Dictionary:
+						records = stored_records
+						var stored_medals: Variant = config.get_value("records","medals",{})
+						if stored_medals is Dictionary:
+							medals = stored_medals
+							lifetime_score = maxi(0,int(config.get_value("records","score",0)))
+							_apply_audio()
+										
+func save_progress() -> bool:
+	var config := ConfigFile.new()
+	config.set_value("campaign", "unlocked", unlocked)
+	config.set_value("campaign", "chapter", chapter)
+	config.set_value("campaign", "completed", completed)
+	config.set_value("preferences","values",settings)
+	config.set_value("records","chapters",records)
+	config.set_value("records","medals",medals)
+	config.set_value("records","score",lifetime_score)
+	return config.save(SAVE_PATH) == OK
+func start_chapter(index: int) -> void:
+	chapter = clampi(index, 0, 11)
+	save_progress()
+	get_tree().paused = false
+	_release_inputs()
+	var err := get_tree().change_scene_to_file("res://scenes/chapters/chapter_%02d.tscn" % (chapter + 1))
+	if err != OK:
+		push_error("Chapter load failed: %s" % error_string(err))
+													
+func finish_chapter() -> void:
+	if chapter == 11:
+		completed = true
+	else:
+			unlocked = maxi(unlocked, chapter + 1)
+			save_progress()
+																
+func menu() -> void:
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_release_inputs()
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+																	
+																	# Persistent preferences and run results. The original save format remains readable.
+func _sanitize_settings() -> void:
+		settings.difficulty = clampi(int(settings.difficulty),0,2)
+		settings.volume = clampf(float(settings.volume),0.0,1.0)
+		settings.sensitivity = clampf(float(settings.sensitivity),0.4,2.0)
+		settings.touch_scale = clampf(float(settings.touch_scale),0.75,1.2)
+		settings.fov = clampf(float(settings.fov),58.0,88.0)
+																		
+func _apply_audio() -> void:
+			var volume: float = settings.volume
+			AudioServer.set_bus_volume_db(0,linear_to_db(maxf(volume,0.0001)))
+			AudioServer.set_bus_mute(0,volume <= 0.0)
+																			
+func set_option(key: String, value: Variant) -> void:
+				if not DEFAULT_SETTINGS.has(key):
+					return
+					if typeof(value) != typeof(DEFAULT_SETTINGS[key]):
+						return
+						settings[key] = value_sanitize_settings()
+						_apply_audio()
+						settings_changed.emit()
+						save_progress()
+																						
+func difficulty_multiplier() -> float:
+							return [0.75,1.0,1.22][int(settings.difficulty)]
+																							
+func _release_inputs() -> void:
+								for action in ["move_forward","move_back","move_left","move_right","sprint","jump","interact","attack","dodge","surge","pause"]:
+									Input.action_release(action)
+																									
+func result_for(index: int) -> Dictionary:
+										var value: Variant = records.get(str(index),{})
+										return value.duplicate(true) if value is Dictionary else {}
+																										
+func record_run(index: int, results: Dictionary) -> Array:
+											var key := str(index)
+											var previous := result_for(index)
+											var earned: Array = []
+											var duration: float = maxf(0,float(results.get("time",0)))
+											var hp: float = clampf(float(results.get("health",0)),0,100)
+											var best_time := duration
+											if previous.has("best_time"):
+												best_time = minf(best_time,float(previous.best_time))
+												var bonus_awarded: bool = bool(previous.get("cache_awarded",false))
+												if bool(results.get("cache",false)) and not bonus_awarded:
+													lifetime_score += maxi(0,int(results.get("bonus",0)))
+													bonus_awarded = true
+													records[key] = {
+														"cache_awarded":bonus_awarded,
+														"attempts_completed":
+													int(previous.get("attempts_completed",0))+1,
+														"best_time": best_time,
+														"best_health": maxf(hp,float(previous.get("best_health",0))),
+														"best_combo":
+													maxi(int(results.get("combo",0)),int(previous.get("best_combo",0))),
+													"last": results.duplicate(true)
+														}
+													for award in ACHIEVEMENTS:
+															if int(award.chapter) != index or medals.has(award.id):
+																continue
+																var metric: String = award.metric
+																var value: float = float(results.get(metric,0))
+																var won := value <= float(award.threshold) if metric == "time" else value >= float(award.threshold)
+																if won:
+																	medals[award.id] = true
+																	lifetime_score += int(award.points)
+																	earned.append(award.duplicate(true))
+																	save_progress()
+																	progress_changed.emit()
+																	return VisualShaderNodeLinearSceneDepth
+func awards_for(index: int) -> Array:
+																		var result: Array = []
+																		for award in ACHIEVEMENTS:
+																			if int(award.chapter)==index:
+																				var item: Dictionary = award.duplicate(true)
+																				item["earned"] = medals.has(award.id)
+																				result.append(item)
+																				return result
+func reset_records() -> void:
+																					chapter = 0
+																					unlocked = 0
+																					completed = false
+																					records.clear()
+																					medals.clear()
+																					lifetime_score = 0
+																					save_progress()
+																					progress_changed.emit()
+																																					
+																					const DEFAULT_SETTINGS = {
+																						"difficulty": 1,
+																						"volume": 0.8,
+																						"sensitivity": 1.0,
+																						"touch_scale": 1.0,
+																						"left_handed": false,
+																						"high_contrast": false,
+																						"reduced_motion": false,
+																						"fov": 68.0,
+																						"show_enemy_labels": true,
+																						"show_tips": true,
+																						"auto_sprint": false,
+																						"invert_y": false
+																					}
+																																						
+																					const ACHIEVEMENTS = [
+																							{
+																								"id":"01_complete",
+																								"chapter": 0,
+																								"metric": "complete",
+																								"threshold": 1,
+																								"title": "District liberated",
+																								"detail": "Rainline Station cleared",
+																								"zone": "Rainline Station",
+																								"points": 100,
+																								"icon": "relay",
+																								"accent": "#426d91"
+																								},
+																								{
+																									"id":"01_time",
+																									"chapter": 0,
+																									"metric": "time",
+																									"threshold": 130.0,
+																									"title": "Fast response",
+																									"detail": "Clear the district within the displayed target time.",
+																									"zone": "Rainline Station",
+																									"points": 65,
+																									"icon": "clock",
+																									"accent": "#426d91"
+																									},
+																									{
+																										"id": "01_health",
+																										"chapter": 0,
+																										"metric": "health",
+																										"threshold": 80,
+																										"title": "Unbroken",
+																										"detail": "Finish with at least the target health.",
+																										"zone": "Rainline Station",
+																										"points": 70,
+																										"icon": "shield",
+																										"accent": "#426d91"
+																										},
+																										{
+																											"id": "01_items",
+																											"chapter": 0,
+																											"metric": "items",
+																											"threshold": 3,
+																											"title": "Evidence recovered",
+																											"detail": "Recover every required object.",
+																											"zone": "Rainline Station",
+																											"points": 30,
+																											"icon": "archive",
+																											"accent": "#426d91"
+																											},
+																											{
+																												"id": "01_foes",
+																												"chapter": 0,
+																												"metric": "foes",
+																												"threshold": 0,
+																												"title": "Route secured",
+																												"detail": "Clear all required guardians.",
+																												"zone": "Rainline Station",
+																												"points": 40,
+																												"icon": "guardian",
+																												"accent": "#426d91"
+																												},
+																												{
+																													"id": "02_complete",
+																													"chapter": 1,
+																													"metric": "complete",
+																													"threshold": 1,
+																													"title": "District liberated",
+																													"detail": "Glassmarket cleared",
+																													"zone": "Glassmarket",
+																													"points": 140,
+																													"icon": "relay",
+																													"accent": "#d88d50"
+																													},
+																													{
+																														"id": "02_time",
+																														"chapter": 1,
+																														"metric": "time",
+																														"threshold": 152.0,
+																														"title": "Fast response",
+																														"detail": "Clear the district within the displayed target time.",
+																														"zone": "Glassmarket",
+																														"points": 73,
+																														"icon": "clock",
+																														"accent": "#d88d50"
+																														},
+																														{
+																															"id": "02_health",ACHIEVEMENTS"chapter": 1,
+																															"metric": "health",
+																															"threshold": 77,
+																															"title": "Unbroken",
+																															"detail": "Finish with at least the target health.",
+																															"zone": "Glassmarket",
+																															"points": 78,
+																															"icon": "shield",
+																															"accent": "#d88d50"
+																															},
+																															{
+																																"id": "02_items",ACHIEVEMENTS"chapter": 1,
+																																"metric": "items",
+																																"threshold": 3,
+																																"title": "Evidence recovered",
+																																"detail": "Recover every required object.",
+																																"zone": "Glassmarket",
+																																"points": 35,
+																																"icon": "archive",
+																																"accent": "#d88d50"
+																																},
+																																{
+																																	"id": "02_foes",ACHIEVEMENTS"chapter": 1,
+																																	"metric": "foes",
+																																	"threshold": 2,
+																																	"title": 
