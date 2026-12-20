@@ -478,8 +478,103 @@ func reset_records() -> void:
 																																															"points": 50,
 																																															"icon": "archive",
 																																															"accent": "#788ecb"
-																																															},ACHIEVEMENTS{
+																																															},
+																																															{ 
 																																																"id": "05_foes",
 																																																"chapter": 4,
 																																																"metric": "foes",
-																																																"threshold": 
+																																																"threshold": 4,
+																																																"title": "Route secured",
+																																																"detail": "Clear all required guardians.",
+																																																"zone": "Spire Rooftops",
+																																																"points": 60,
+																																																"icon": "guardian",
+																																																"accent": "#788ecb"
+																																																},
+																																																{
+																																																	"id": "06_complete",
+																																																	"chapter": 5,
+																																																	"metric": "complete",
+																																																	"threshold": 1,
+																																																	"title": "District liberated",
+																																																	"detail": "Old Ironworks cleared",
+																																																	"zone": "Old Ironworks",
+																																																	"points": 300,
+																																																	"icon": "relay",
+																																																	"accent": "#cf7254"
+																																																	},
+																																																	{
+																																																		"id": "06_time",ACHIEVEMENTS"chapter": 5,
+																																																		"metric": "time",
+																																																		"threshold": 240.0,
+																																																		"title": "Fast response",
+																																																		"detail": "Clear the district within the displayed target time.",
+																																																		"zone": "Old Ironworks",
+																																																		"points": 105,
+																																																		"icon": "clock",
+																																																		"accent": "#cf7254"
+																																																		},
+																																																		{
+																																																			"id": "06_health",ACHIEVEMENTS"chapter": 5,
+																																																			"metric": "health",
+																																																			"threshold": 65,
+																																																			"title": "Unbroken",
+																																																			"detail": "Finish with at least the target health.",
+																																																			"zone": "Old Ironworks",
+																																																			"points": 110,
+																																																			"icon": "shield",
+																																																			"accent": "#cf7254"
+																																																			},
+																																																			{
+																																																				"id": "06_items",ACHIEVEMENTS"chapter": 5,
+																																																				"metric": "items",
+																																																				"threshold": 3,
+																																																				"title": "Evidence recovered",
+																																																				"detail": "Recover every required object.",
+																																																				"zone": "Old Ironworks",
+																																																				"points": 55,
+																																																				"icon": "archive",
+																																																				"accent": "#cf7254"
+																																																				},
+																																																				{
+																																																					"id": "06_foes",ACHIEVEMENTS"chapter": 5,
+																																																					"metric":"foes",
+																																																					"threshold": 5,
+																																																					"title": "Route secured",
+																																																					"detail": "Clear all required guardians.",
+																																																					"zone": "Old Ironworks",
+																																																					"points": 65,
+																																																					"icon": "guardian",
+																																																					"accent": "#cf7254"
+																																																					},
+																																																					{
+																																																						"id": "07_complete",ACHIEVEMENTS"chapter": 6,
+																																																						"metric": "complete",
+																																																						"threshold": 1,
+																																																						"title": "District liberated",
+																																																						"detail": "Transit Labyrinth cleared",
+																																																						"zone": "Transit Labyrinth",
+																																																						"points": 340,
+																																																						"icon": "relay",
+																																																						"accent": "#8274b9"
+																																																						},
+																																																						{
+																																																							"id": "07_time",ACHIEVEMENTS"chapter": 6,
+																																																							"metric": "time",
+																																																							"threshold": 262.0,
+																																																							"title": "Fast response",
+																																																							"detail": "Clear the district within the displayed target time.",
+																																																							"zone": "Transit Labyrinth",
+																																																							"points": 113,
+																																																							"icon": "clock",
+																																																							"accent": "#8274b9"
+																																																							},
+																																																							{
+																																																								"id": "07_health",ACHIEVEMENTS"chapter": 6,
+																																																								"metric": "health",
+																																																								"threshold": 62,
+																																																								"title": "Unbroken",
+																																																								"detail": "Finish with at least the target health.",
+																																																								"zone": "Transit Labyrinth",
+																																																								"points": 118,
+																																																								"icon": "s
