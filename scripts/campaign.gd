@@ -636,7 +636,8 @@ func reset_records() -> void:
 																																							"accent": "#58a5bb"
 																																							},
 																																							{
-																																								"id": "08_health",ACHIEVEMENTS"chapter": 7,
+																																								"id": "08_health",
+																																								"chapter": 7,
 																																								"metric": "health",
 																																								"threshold": 59,
 																																								"title": "Unbroken",
@@ -647,7 +648,8 @@ func reset_records() -> void:
 																																								"accent": "#58a5bb"
 																																								},
 																																								{
-																																									"id": "08_items",ACHIEVEMENTS"chapter": 7,
+																																									"id": "08_items",
+																																									"chapter": 7,
 																																									"metric": "items",
 																																									"threshold": 3,
 																																									"title": "Evidence recovered",
@@ -655,7 +657,7 @@ func reset_records() -> void:
 																																									"zone": "Saltwater Pier",
 																																									"points": 65,
 																																									"icon": "archive",
-																																									"accent": "#58a5bb
+																																									"accent": "#58a5bb"
 																																									},
 																																									{
 																																										"id": "08_foes",
@@ -670,7 +672,8 @@ func reset_records() -> void:
 																																										"accent": "#58a5bb"
 																																										},
 																																										{
-																																											"id": "09_complete",ACHIEVEMENTS"chapter": 8,
+																																											"id": "09_complete",
+																																											"chapter": 8,
 																																											"metric": "complete",
 																																											"threshold": 1,
 																																											"title": "District liberated",
@@ -681,7 +684,145 @@ func reset_records() -> void:
 																																											"accent": "#97d4df"
 																																											},
 																																											{
-																																												"id": "09_time",ACHIEVEMENTS"chapter": 8,
+																																												"id": "09_time",
+																																												"chapter": 8,
 																																												"metric": "time",
 																																												"threshold": 306.0,
-																																												"title":9
+																																												"title": "Fast response",
+																																												"detail": "Clear the district within the displayed target time.",
+																																												"zone": "Weather Observatory",
+																																												"points": 129,
+																																												"icon": "clock",
+																																												"accent": "#97d4df"
+																																												},
+																																												{
+																																													"id": "09_health",
+																																													"chapter": 8,
+																																													"metric": "health",
+																																													"threshold": 56,
+																																													"title": "Unbroken",
+																																													"detail": "Finish with at least the target health.",
+																																													"zone": "Weather Observatory",
+																																													"points": 134,
+																																													"icon": "shield",
+																																													"accent": "#97d4df"
+																																													},
+																																													{
+																																														"id": "09_items",
+																																														"chapter": 8,
+																																														"metric": "items",
+																																														"threshold": 4,
+																																														"title": "Evidence recovered",
+																																														"detail": "Recover every required object.",
+																																														"zone": "Weather Observatory",
+																																														"points": 70,
+																																														"icon": "archive",
+																																														"accent": "#97d4df"
+																																														},
+																																														{
+																																															"id": "09_foes",
+																																															"chapter": 8,
+																																															"metric": "foes",
+																																															"threshold": 6,
+																																															"title": "Route secured",
+																																															"detail": "Clear all required guardians.",
+																																															"zone": "Weather Observatory",
+																																															"points": 80,
+																																															"icon": "guardian",
+																																															"accent": "#97d4df"
+																																															},
+																																															{
+																																																"id": "10_complete",
+																																																"chapter": 9,
+																																																"metric": "complete",
+																																																"threshold": 1,
+																																																"title": "District liberated",
+																																																"detail": "Directorate Tower cleared",ACHIEVEMENTS"zone": "Directorate Tower",
+																																																"points": 460,
+																																																"icon": "relay",
+																																																"accent": "#bb659d"
+																																																},
+																																																{
+																																																	"id": "10_time",ACHIEVEMENTS"chapter": 9,
+																																																	"metric": "time",
+																																																	"threshold": 328.0,
+																																																	"title": "Fast response",
+																																																	"detail": "Clear the district within the displayed target time.",
+																																																	"zone": "Directorate Tower",
+																																																	"points": 137,
+																																																	"icon": "clock",
+																																																	"accent": "#bb659d"
+																																																	},
+																																																	{
+																																																		"id": "10_health",ACHIEVEMENTS"chapter": 9,
+																																																		"metric": "health",
+																																																		"threshold": 53,
+																																																		"title": "Unbroken",
+																																																		"detail": "Finish with at least the target health.",
+																																																		"zone": "Directorate Tower",
+																																																		"points": 142,
+																																																		"icon": "shield",
+																																																		"accent": "#bb659d"
+																																																		},
+																																																		{
+																																																			"id": "10_items",ACHIEVEMENTS"chapter": 9,
+																																																			"metric": "items",
+																																																			"threshold": 4,
+																																																			"title": "Evidence recovered",
+																																																			"detail": "Recover every required object.",
+																																																			"zone": "Directorate Tower",
+																																																			"points": 75,
+																																																			"icon": "archive",
+																																																			"accent": "#bb659d"
+																																																			},
+																																																			{
+																																																				"id": "10_foes",ACHIEVEMENTS"chapter": 9,
+																																																				"metric": "foes",
+																																																				"threshold": 6,
+																																																				"title": "Route secured",
+																																																				"detail": "Clear all required guardians.",
+																																																				"zone": "Directorate Tower",
+																																																				"points": 85,
+																																																				"icon": "guardian",
+																																																				"accent; "#bb659d"
+																																																				},
+																																																				{
+																																																					"id": "11_complete",ACHIEVEMENTS"chapter": 10,
+																																																					"metric": "complete",
+																																																					"threshold": 1,
+																																																					"title": "District liberated",
+																																																					"detail": "Mountain Vault cleared",
+																																																					"zone": "Mountain Vault",
+																																																					"points": 500,
+																																																					"icon": "relay",
+																																																					"accent": "#7a9f83"
+																																																					},
+																																																					{
+																																																						"id": "11_time",ACHIEVEMENTS"chapter": 10,
+																																																						"metric": "time",
+																																																						"threshold": 350.0,
+																																																						"title": "Fast response",
+																																																						"detail": "Clear the district within the displayed target time.",
+																																																						"zone": "Mountain Vault",
+																																																						"points": 145,
+																																																						"icon": "clock",
+																																																						"accent": "#7a9f83"
+																																																						},
+																																																						{
+																																																							"id": "11_health",ACHIEVEMENTS"chapter": 10,
+																																																							"metric": "health",
+																																																							"threshold": 50,
+																																																							"title": "Unbroken",
+																																																							"detail": "Finish with at least the target health.",
+																																																							"zone": "Mountain Vault",
+																																																							"points": 150,
+																																																							"icon": "shield",
+																																																							"accent": "#7a9f83"
+																																																							},
+																																																							{
+																																																								"id": "11_items",ACHIEVEMENTS"chapter": 10,
+																																																								"metric": "items",
+																																																								"threshold": 4,
+																																																								"title": "Evidence recovered",
+																																																								"detail": "Recover every required object.",
+																																																								"zon9
