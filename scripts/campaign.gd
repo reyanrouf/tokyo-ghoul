@@ -276,7 +276,8 @@ func reset_records() -> void:
 																														"accent": "#d88d50"
 																														},
 																														{
-																															"id": "02_health",ACHIEVEMENTS"chapter": 1,
+																															"id": "02_health",
+																															"chapter": 1,
 																															"metric": "health",
 																															"threshold": 77,
 																															"title": "Unbroken",
@@ -287,7 +288,8 @@ func reset_records() -> void:
 																															"accent": "#d88d50"
 																															},
 																															{
-																																"id": "02_items",ACHIEVEMENTS"chapter": 1,
+																																"id": "02_items",
+																																"chapter": 1,
 																																"metric": "items",
 																																"threshold": 3,
 																																"title": "Evidence recovered",
@@ -298,7 +300,186 @@ func reset_records() -> void:
 																																"accent": "#d88d50"
 																																},
 																																{
-																																	"id": "02_foes",ACHIEVEMENTS"chapter": 1,
+																																	"id": "02_foes",
+																																	"chapter": 1,
 																																	"metric": "foes",
 																																	"threshold": 2,
-																																	"title": 
+																																	"title":"Route secured",
+																																	"detail": "Clear all required guardians.",
+																																	"zone": "Glassmarket",
+																																	"points": 45,
+																																	"icon": "guardian",
+																																	"accent": "#d88d50"
+																																	},
+																																	{
+																																		"id": "03_complete",
+																																		"chapter": 2,
+																																		"metric": "complete",
+																																		"threshold": 1,
+																																		"title": "District liberated",
+																																		"detail": "Floodgate Works cleared",
+																																		"zone": "Floodgate Works",
+																																		"points": 180,
+																																		"icon": "relay",
+																																		"accent": "#398c88"
+																																		},
+																																		{
+																																			"id": "03_time",
+																																			"chapter": 2,
+																																			"metric": "time",
+																																			"threshold": 174.0,
+																																			"title": "Fast response",
+																																			"detail": "Clear the district within the displayed target time.",
+																																			"zone": "Floodgate Works",
+																																			"points": 81,
+																																			"icon": "clock",
+																																			"accent": "#398c88"
+																																			},
+																																			{
+																																				"id": "03_health",
+																																				"chapter": 2,
+																																				"metric": "health",
+																																				"threshold": 74,
+																																				"title": "Unbroken",
+																																				"detail": "Finish with at least the target health.",
+																																				"zone": "Floodgate Works",
+																																				"points":86,
+																																				"icon": "shield",
+																																				"accent": "#398c88"
+																																				},
+																																				{
+																																					"id": "03_items",
+																																					"chapter": 2,
+																																					"metric": "items",
+																																					"threshold": 3,
+																																					"title": "Evidence recovered",
+																																					"detail": "Recover every required object.",
+																																					"zone": "Floodgate Works",
+																																					"points": 40,
+																																					"icon": "archive",
+																																					"accent": "#398c88"
+																																					},
+																																					{
+																																						"id": "03_foes",
+																																						"chapter": 2,
+																																						"metric":"foes",
+																																						"threshold": 3,
+																																						"title": "Route secured",
+																																						"detail": "Clear all required guardians.",
+																																						"zone": "Floodgate Works",
+																																						"points": 50,
+																																						"icon": "guardian",
+																																						"accent": "#398c88"
+																																						},
+																																						{
+																																							"id": "04_complete",
+																																							"chapter": 3,
+																																							"metric": "complete",
+																																							"threshold": 1,
+																																							"title": "District liberated",
+																																							"detail": "Civic Archive cleared",
+																																							"zone": "Civic Archive",
+																																							"points": 220,
+																																							"icon": "relay",
+																																							"accent": "#9a765a"
+																																							},
+																																							{
+																																								"id": "04_time",
+																																								"chapter": 3,
+																																								"metric": "time",
+																																								"threshold": 196.0,
+																																								"title": "Fast response",
+																																								"detail": "Clear the district within the displayed target time.",
+																																								"zone": "Civic Archive",
+																																								"points": 89,
+																																								"icon": "clock",
+																																								"accent": "#9a765a"
+																																								},
+																																								{
+																																									"id": "04_health",
+																																									"chapter": 3,
+																																									"metric": "health",
+																																									"threshold": 71,
+																																									"title": "Unbroken",
+																																									"detail": "Finish with at least the target health.",
+																																									"zone": "Civic Archive",
+																																									"points": 94,
+																																									"icon": "shield",
+																																									"accent": "#9a765a"
+																																									},
+																																									{
+																																										"id": "04_items",
+																																										"chapter": 3,
+																																										"metric": "items",
+																																										"threshold": 4,
+																																										"title": "Evidence recovered",
+																																										"detail": "Recover every required object.",
+																																										"zone": "Civic Archive",
+																																										"points": 45,
+																																										"icon": "archive",
+																																										"accent": "#9a765a"
+																																										},
+																																										{
+																																											"id": "04_foes",
+																																											"chapter": 3,
+																																											"metric": "foes",
+																																											"threshold": 4,
+																																											"title": "Route secured",
+																																											"detail": "Clear all required guardians.",
+																																											"zone": "Civic Archive",
+																																											"points": 55,
+																																											"icon": "guardian",
+																																											"accent": "#9a765a"
+																																											},
+																																											{
+																																												"id": "05_complete",
+																																												"chapter": 4,
+																																												"metric": "complete",
+																																												"threshold": 1,
+																																												"title": "District liberated",
+																																												"detail": "Spire Rooftops cleared",
+																																												"zone": "Spire Rooftops",
+																																												"points": 260,
+																																												"icon": "relay",
+																																												"accent": "#788ecb"
+																																												},
+																																												{
+																																													"id": "05_time",
+																																													"chapter": 4,
+																																													"metric": "time",
+																																													"threshold": 218.0,
+																																													"title": "Fast response",
+																																													"detail": "Clear the district within the displayed target time.",
+																																													"zone": "Spire Rooftops",
+																																													"points": 97,
+																																													"icon": "clock",
+																																													"accent": "#788ecb"
+																																													},
+																																													{
+																																														"id": "05_health",
+																																														"chapter": 4,
+																																														"metric": "health",
+																																														"threshold": 68,
+																																														"title": "Unbroken",
+																																														"detail": "Finish with at least the target health.",
+																																														"zone": "Spire Rooftops",
+																																														"points": 102,
+																																														"icon": "shield",
+																																														"accent": "#788ecb"
+																																														},
+																																														{
+																																															"id": "05_items",
+																																															"chapter": 4,
+																																															"metric": "items",
+																																															"threshold": 3,
+																																															"title": "Evidence recovered",
+																																															"detail": "Recover every required object.",
+																																															"zone": "Spire Rooftops",
+																																															"points": 50,
+																																															"icon": "archive",
+																																															"accent": "#788ecb"
+																																															},ACHIEVEMENTS{
+																																																"id": "05_foes",
+																																																"chapter": 4,
+																																																"metric": "foes",
+																																																"threshold": 
