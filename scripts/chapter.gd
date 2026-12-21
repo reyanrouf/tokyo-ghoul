@@ -840,7 +840,7 @@ func run_result() -> Dictionary:
 																																																"cache": {
 																																																	"title": "Transit Labyrinth field cache",
 																																																	"position": [
-																																																		9.0,briefing_done0.0,
+																																																		9.0,.0,
 																																																		16.0
 																																																		],
 																																																		"tint": "#8274b9",
@@ -850,7 +850,54 @@ func run_result() -> Dictionary:
 																																																		"clue": "The beacons project a reliable route"
 																																																		},
 																																																		"hud": {
-																																																			"title": "Find a safe route through distor222t2222i2on",
-																																																			"intro_hint": "Ignore any voice that a22s22ks you to abandon the22 beacons.",
+																																																			"title": "Find a safe route through distortion",
+																																																			"intro_hint": "Ignore any voice that a22s22ks you to abandon the beacons.",
 																																																			"search_hint": "Th22e recovery network will bring you back to a stable reading.",
-																																																			"exit_hint9
+																																																			"exit_hint": "Control the echo rather than fighting your own thoughts.",
+																																																			"danger": 3,
+																																																			"timer_target": 262.0,
+																																																			"health_target": 62,
+																																																			"briefing": "Meet your contact",
+																																																			 
+																																																			"briefing": "Meet your contact",
+																																																			"recover": "Recover objective objects",
+																																																			"clear": "Clear guardians",
+																																																			"exit": "Use the exit relay"
+																																																			},
+																																																			"messages": {
+																																																				"collect": "Recovery beacon recovered",
+																																																				"locked": "Speak with Dr. Sorin Voss before recovery",
+																																																				"cache": "Transit Labyrinth cache secured",
+																																																				"boss": "Transit Labyrinth warden entered overdrive",
+																																																				"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",
+																																																				"finish": "Transit Labyrinth cleared",
+																																																				"record": "Run record and awards saved"
+																																																				},
+																																																				"times":{
+																																																				"hint_interval": 21.0,
+																																																				"notice_duration": 2.1,
+																																																				"hit_duration": 0.65,
+																																																				"cache_duration": 3.4
+																																																				},
+																																																				"rank": {
+																																																					"target_time": 262.0,
+																																																					"target_health": 62,
+																																																					"target_combo": 5,
+																																																					"base_reward": 340,
+																																																					"perfect_bonus": 197
+																																																					},
+																																																					"navigation": {
+																																																						"bearing_threshold": 0.24,
+																																																						"vertical_offset": 2.0,
+																																																						"near_distance": 3.0,
+																																																						"far_distance": 22.0,
+																																																						"arrival": "Close to objective",
+																																																						"ahead": "Ahead",
+																																																						"left": "Left",
+																																																						"right": "right",
+																																																						"behind": "Behind"
+																																																						}
+																																																						},
+																																																						{
+																																																							"cache": {
+																																																								"9
