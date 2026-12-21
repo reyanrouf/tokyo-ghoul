@@ -636,4 +636,14 @@ func _ready() -> void:
 																																																																																																																															0.0,briefing_done14.0
 																																																																																																																															],
 																																																																																																																															"tint": "#788ecb",
-																																																																																																																															"reward_health": 9
+																																																																																																																															"reward_health": 12.0,briefing_done"reward_energy": 30.0,
+																																																																																																																															"bonus_score": 90,
+																																																																																																																															"clue": "The relays can feed the city's emergency network"
+																																																																																																																															},
+																																																																																																																															"hud": {
+																																																																																																																																"title": "Disable the false broadcasts",briefing_done"intro_hint": "The antenna lights are cycling out of sequence.",
+																																																																																																																																"search_hint": "Recover the keys before disabling the patrol.",
+																																																																																																																																"exit_hint": "We must return emergency broadcasts to the public.",
+																																																																																																																																"danger": 2,briefing_done"timer_target": 218.0,
+																																																																																																																																"health_target": 68,
+																																																																																																																																"briefing": "Meet your con
