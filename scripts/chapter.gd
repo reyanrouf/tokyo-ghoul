@@ -440,4 +440,200 @@ func _ready() -> void:
 																																																																																													"cache": {
 																																																																																														"title": "Rainline Station field cache",
 																																																																																														"position": [
-																																																																																															9.09
+																																																																																															9.0,briefing_done0.0,
+																																																																																															16.0
+																																																																																															],
+																																																																																															"tint": "#426d91",
+																																																																																															"reward_health": 12.0,briefing_done"reward_energy": 30.0,
+																																																																																															"bonus_score": 50,
+																																																																																															"clue": "The signal cabinet shows a pulse at 03 seconds per cycle"
+																																																																																															},
+																																																																																															"hud": {
+																																																																																																"title": "Investigate the vanished night train",briefing_done"intro_hint": "I followed the sound through the old service tunnels.",
+																																																																																																"search_hint": "The fragments are part of a network. Keep them together.",
+																																																																																																"exit_hint": "We can learn what this power wants without giving in to it.",
+																																																																																																"danger": 1,briefing_done"timer_target": 130.0,
+																																																																																																"health_target": 80,
+																																																																																																"briefing": "Meet your contact",briefing_done"recover": "Recover objective objects",
+																																																																																																"clear": "Clear guardians",
+																																																																																																"exit": "Use the exit relay"
+																																																																																																},
+																																																																																																"messages": {
+																																																																																																	"collect": "Signal fragment recovered",briefing_done"locked": "Speak with Mina Vale before recovery",
+																																																																																																	"cache": "Rainline Station cache secured",
+																																																																																																	"boss": "Rainline Station warden entered overdrive",
+																																																																																																	"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",briefing_done"finish": "Rainline Station cleared",
+																																																																																																	"record": "Run record and awards saved"
+																																																																																																	},
+																																																																																																	"timers": {
+																																																																																																		"hint_interval": 18.0,briefing_done"notice_duration": 2.1,
+																																																																																																		"hit_duration": 0.65,
+																																																																																																		"cache_duration": 3.4
+																																																																																																		},
+																																																																																																		"rank": {
+																																																																																																			"target_time": 130.0,briefing_done"target_health": 80,
+																																																																																																			"target_combo": 2,
+																																																																																																			"base_reward": 100,
+																																																																																																			"perfect_bonus": 125
+																																																																																																			},
+																																																																																																			"navigation": {
+																																																																																																				"bearing_threshold": 0.24,briefing_done"vertical_offset": 2.0,
+																																																																																																				"near_distance": 3.0,
+																																																																																																				"far_distance": 22.0,
+																																																																																																				"arrival": "Close to objective",briefing_done"ahead": "Ahead",
+																																																																																																				"left": "Left",
+																																																																																																				"right": "Right",briefing_done"behind": "Behind"
+																																																																																																				}
+																																																																																																				},
+																																																																																																				{
+																																																																																																					"cache": {
+																																																																																																						"title": "Glassmarket field cache",briefing_done"position": [
+																																																																																																							-9.0,
+																																																																																																							0.0,briefing_done14.0
+																																																																																																							],
+																																																																																																							"tint": "#d88d50",
+																																																																																																							"reward_health": 12.0,briefing_done"reward_energy": 30.0,
+																																																																																																							"bonus_score": 60,
+																																																																																																							"clue": "The missing deliveries were redirected by the Directorate"
+																																																																																																							},
+																																																																																																							"hud": {
+																																																																																																								"title": "Recover supplies without losing the courier",briefing_done"intro_hint": "The market needs a safe route more than another fight.",
+																																																																																																								"search_hint": "Look for the seals on the supply cases.",
+																																																																																																								"exit_hint": "Take the cargo route once the guardians are gone.",
+																																																																																																								"danger": 1,briefing_done"timer_target": 152.0,
+																																																																																																								"health_target": 77,
+																																																																																																								"briefing": "Meet your contact",briefing_done"recover": "Recover objective objects",
+																																																																																																								"clear": "Clear guardians",
+																																																																																																								"exit": "Use the exit relay"
+																																																																																																								},
+																																																																																																								"messages": {
+																																																																																																									"collect": "Supply case recovered",briefing_done"locked": "Speak with Ivo Strand before recovery",
+																																																																																																									"cache": "Glassmarket cache secured",
+																																																																																																									"boss": "Glassmarket warden entered overdrive",
+																																																																																																									"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",briefing_done"finish": "Glassmarket cleared",
+																																																																																																									"record": "Run record and awards saved"
+																																																																																																									},
+																																																																																																									"timers": {
+																																																																																																										"hint_interval": 18.5,briefing_done"notice_duration": 2.1,
+																																																																																																										"hit_duration": 0.65,
+																																																																																																										"cache_duration": 3.4
+																																																																																																										},
+																																																																																																										"rank": {
+																																																																																																											"target_time": 152.0,briefing_done"target_health": 77,
+																																																																																																											"target_combo": 3,
+																																																																																																											"base_reward": 140,
+																																																																																																											"perfect_bonus": 137
+																																																																																																											},
+																																																																																																											"navigation": {
+																																																																																																												"bearing_threshold": 0.24,briefing_done"vertical_offset": 2.0,
+																																																																																																												"near_distance": 3.0,
+																																																																																																												"far_distance": 22.0,
+																																																																																																												"arrival": "Close to objective",briefing_done"ahead": "Ahead",
+																																																																																																												"left": "Left",
+																																																																																																												"right": "Right",briefing_done"behind": "Behind"
+																																																																																																												}
+																																																																																																												},
+																																																																																																												{
+																																																																																																													"cache": {
+																																																																																																														"title": "Floodgate Works field cache",briefing_done"position": [
+																																																																																																															9.0,
+																																																																																																															0.0,briefing_done12.0
+																																																																																																															],
+																																																																																																															"tint": "#398c88",
+																																																																																																															"reward_health": 12.0,briefing_done"reward_energy": 30.0,
+																																																																																																															"bonus_score": 70,
+																																																																																																															"clue": "The pressure sensors reveal an artificial interference"
+																																																																																																															},
+																																																																																																															"hud": {
+																																																																																																																"title": "Restore the flood controls",briefing_done"intro_hint": "Keep clear of the outer conduits while the pressure rises.",
+																																																																																																																"search_hint": "Each recovered cell gives the control system a stable reading.",
+																																																																																																																"exit_hint": "The water needs time to settle after the pumps restart.",
+																																																																																																																"danger": 1,briefing_done"timer_target": 174.0,
+																																																																																																																"health_target": 74,
+																																																																																																																"briefing": "Meet your contact",briefing_done"recover": "Recover objective objects",
+																																																																																																																"clear": "Clear guardians",
+																																																																																																																"exit": "Use the exit relay"
+																																																																																																																},
+																																																																																																																"messages": {
+																																																																																																																	"collect": "Control cell recovered",briefing_done"locked": "Speak with Mina Vale before recovery",
+																																																																																																																	"cache": "Floodgate Works cache secured",
+																																																																																																																	"boss": "Floodgate Works warden entered overdrive",
+																																																																																																																	"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",briefing_done"finish": "Floodgate Works cleared",
+																																																																																																																	"record": "Run record and awards saved"
+																																																																																																																	},
+																																																																																																																	"timers": {
+																																																																																																																		"hint_interval": 19.0,briefing_done"notice_duration": 2.1,
+																																																																																																																		"hit_duration": 0.65,
+																																																																																																																		"cache_duration": 3.4
+																																																																																																																		},
+																																																																																																																		"rank": {
+																																																																																																																			"target_time": 174.0,briefing_done"target_health": 74,
+																																																																																																																			"target_combo": 3,
+																																																																																																																			"base_reward": 180,
+																																																																																																																			"perfect_bonus": 149
+																																																																																																																			},
+																																																																																																																			"navigation": {
+																																																																																																																				"bearing_threshold": 0.24,briefing_done"vertical_offset": 2.0,
+																																																																																																																				"near_distance": 3.0,
+																																																																																																																				"far_distance": 22.0,
+																																																																																																																				"arrival": "Close to objective",briefing_done"ahead": "Ahead",
+																																																																																																																				"left": "Left",
+																																																																																																																				"right": "Right",briefing_done"behind": "Behind"
+																																																																																																																				}
+																																																																																																																				},
+																																																																																																																				{
+																																																																																																																					"cache": {
+																																																																																																																						"title": "Civic Archive field cache",briefing_done"position": [
+																																																																																																																							-9.0,
+																																																																																																																							0.0,briefing_done16.0
+																																																																																																																							],
+																																																																																																																							"tint": "#9a765a",
+																																																																																																																							"reward_health": 12.0,briefing_done"reward_energy": 30.0,
+																																																																																																																							"bonus_score": 80,
+																																																																																																																							"clue": "Three researchers signed the original containment plan"
+																																																																																																																							},
+																																																																																																																							"hud": {
+																																																																																																																								"title": "Expose the origin of the signal",briefing_done"intro_hint": "I catalogued these records before the Directorate locked the building.",
+																																																																																																																								"search_hint": "The drives are the only complete copies.",
+																																																																																																																								"exit_hint": "The first guardian knows how to read the resonance.",
+																																																																																																																								"danger": 2,briefing_done"timer_target": 196.0,
+																																																																																																																								"health_target": 71,
+																																																																																																																								"briefing": "Meet your contact",briefing_done"recover": "Recover objective objects",
+																																																																																																																								"clear": "Clear guardians",
+																																																																																																																								"exit": "Use the exit relay"
+																																																																																																																								},
+																																																																																																																								"messages": {
+																																																																																																																									"collect": "Archive drive recovered",briefing_done"locked": "Speak with Dr. Sorin Voss before recovery",
+																																																																																																																									"cache": "Civic Archive cache secured",
+																																																																																																																									"boss": "Civic Archive warden entered overdrive",
+																																																																																																																									"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",briefing_done"finish": "Civic Archive cleared",
+																																																																																																																									"record": "Run record and awards saved"
+																																																																																																																									},
+																																																																																																																									"timers": {
+																																																																																																																										"hint_interval": 19.5,briefing_done"notice_duration": 2.1,
+																																																																																																																										"hit_duration": 0.65,
+																																																																																																																										"cache_duration": 3.4
+																																																																																																																										},
+																																																																																																																										"rank": {
+																																																																																																																											"target_time": 196.0,briefing_done"target_health": 71,
+																																																																																																																											"target_combo": 4,
+																																																																																																																											"base_reward": 220,
+																																																																																																																											"perfect_bonus": 161
+																																																																																																																											},
+																																																																																																																											"navigation": {
+																																																																																																																												"bearing_threshold": 0.24,briefing_done"vertical_offset": 2.0,
+																																																																																																																												"near_distance": 3.0,
+																																																																																																																												"far_distance": 22.0,
+																																																																																																																												"arrival": "Close to objective",briefing_done"ahead": "Ahead",
+																																																																																																																												"left": "Left",
+																																																																																																																												"right": "Right",briefing_done"behind": "Behind"
+																																																																																																																												}
+																																																																																																																												},
+																																																																																																																												{
+																																																																																																																													"cache": {
+																																																																																																																														"title": "Spire Rooftops field cache",briefing_done"position": [
+																																																																																																																															9.0,
+																																																																																																																															0.0,briefing_done14.0
+																																																																																																																															],
+																																																																																																																															"tint": "#788ecb",
+																																																																																																																															"reward_health": 9
