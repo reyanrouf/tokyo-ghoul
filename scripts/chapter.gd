@@ -819,4 +819,38 @@ func run_result() -> Dictionary:
 																																															"hit_duration": 0.65,
 																																															"cache_duration": 3.4
 																																															},
-																																															
+																																															"rank":{       
+																																																"target_time": 240.0,
+																																																"target_health": 65,
+																																																"target_combo": 4,
+																																																"base_reward": 300,
+																																																"perfect_bonus": 185
+																																																},
+																																																"navigation": {
+																																																"bearing_threshold": 0.24,
+																																																"vertical_offset": 2.0,
+																																																"near_distance": 3.0,
+																																																"far_distance": 22.0,
+																																																"arrival": "Close to objective",
+																																																"ahead": "Ahead",
+																																																"left": "Left",
+																																																"right": "Right",
+																																																"behind": "Behind"
+																																																},
+																																																"cache": {
+																																																	"title": "Transit Labyrinth field cache",
+																																																	"position": [
+																																																		9.0,briefing_done0.0,
+																																																		16.0
+																																																		],
+																																																		"tint": "#8274b9",
+																																																		"reward_health": 12.0,
+																																																		"reward_energy": 30.0,
+																																																		"bonus_s core": 110,
+																																																		"clue": "The beacons project a reliable route"
+																																																		},
+																																																		"hud": {
+																																																			"title": "Find a safe route through distor222t2222i2on",
+																																																			"intro_hint": "Ignore any voice that a22s22ks you to abandon the22 beacons.",
+																																																			"search_hint": "Th22e recovery network will bring you back to a stable reading.",
+																																																			"exit_hint9
