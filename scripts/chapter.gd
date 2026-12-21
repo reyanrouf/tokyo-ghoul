@@ -913,7 +913,8 @@ func run_result() -> Dictionary:
 																																																											"hud": {
 																																																												"title": "Make the rescue route safe",
 																																																												"intro_hint": "The rescue crew can see the lighthouse from offshore.",
-																																																												"search_hint": "Each flare marks a clearance lane.",briefing_done"exit_hint": "The cargo route must be clear before the rescue can proceed.",
+																																																												"search_hint": "Each flare marks a clearance lane.",
+																																																												"exit_hint": "The cargo route must be clear before the rescue can proceed.",
 																																																												"danger": 3,
 																																																												"timer_target": 284.0,
 																																																												"health_target": 59,
@@ -940,4 +941,60 @@ func run_result() -> Dictionary:
 																																																														"rank": {
 																																																															"target_time": 284.0,
 																																																															"target_health": 59,
-																																																															"t
+																																																															"target_combo": 5,
+																																																															"base_reward": 380,
+																																																															"perfect_bonus": 209
+																																																															},
+																																																															"navigation": {
+																																																																"bearing_threshold": 0.24,
+																																																																"vertical_offset": 2.0,
+																																																																"near_distance": 3.0,
+																																																																"far_distance": 22.0,
+																																																																"arrival": "Close to objective",
+																																																																"ahead": "Ahead",
+																																																																"left": "Left",
+																																																																"right": "Right",
+																																																																"behind": "Behind"
+																																																																}
+																																																																},
+																																																																{
+																																																																	"cache": {
+																																																																		"title": "Weather Observatory field cache",
+																																																																		"position": [
+																																																																			9.0,
+																																																																			0.0,
+																																																																			12.0
+																																																																			],
+																																																																			"tint": "#97d4df",
+																																																																			"reward_health": 12.0,
+																																																																			"reward_energy": 30.0,
+																																																																			"bonus_score": 130,
+																																																																			"clue": "The lenses filter interference from the lower atmosphere"
+																																																																			},
+																																																																			"hud": {
+																																																																				"title": "Locate the source of the echo",
+																																																																				"intro_hint": "Calibration lenses separate a true signal from reflections.",
+																																																																				"search_hint": "My instruments point beyond the city.",
+																																																																				"exit_hint": "A warden is guarding the last working receiver.",
+																																																																				"danger": 3,
+																																																																				"timer_target": 306.0,
+																																																																				"health_target": 56,
+																																																																				"briefing": "Meet your contact",
+																																																																				"recover": "Recover objective objects",
+																																																																				"clear": "Clear guardians",
+																																																																				"exit": "Use the exit relay"
+																																																																				},
+																																																																				"messages": {
+																																																																					"collect": "Calibration lens recovered",
+																																																																					"locked": "Speak with Celeste Ray before recovery",
+																																																																					"cache": "Weather Observatory cache secured",
+																																																																					"boss": "Weather Observatory warden entered overdrive",
+																																																																					"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",
+																																																																					"finish": "Weather Observatory cleared",
+																																																																					"record": "Run record and awards saved"
+																																																																					},
+																																																																					"timers": {
+																																																																						"hint_interval": 22.0,
+																																																																						"notice_duration": 2.1,
+																																																																						"hit_duration": 0.65,briefing_done"cache_duration": 3.4
+																																																																						}9
