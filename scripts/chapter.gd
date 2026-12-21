@@ -858,8 +858,6 @@ func run_result() -> Dictionary:
 																																																			"timer_target": 262.0,
 																																																			"health_target": 62,
 																																																			"briefing": "Meet your contact",
-																																																			 
-																																																			"briefing": "Meet your contact",
 																																																			"recover": "Recover objective objects",
 																																																			"clear": "Clear guardians",
 																																																			"exit": "Use the exit relay"
@@ -894,10 +892,52 @@ func run_result() -> Dictionary:
 																																																						"arrival": "Close to objective",
 																																																						"ahead": "Ahead",
 																																																						"left": "Left",
-																																																						"right": "right",
+																																																						"right": "Right",
 																																																						"behind": "Behind"
-																																																						}
-																																																						},
-																																																						{
-																																																							"cache": {
-																																																								"9
+																																																								}
+																																																								},
+																																																								{
+																																																									"cache": {
+																																																										"title": "Saltwater Pier field cache",
+																																																										"position": [
+																																																											-9.0,
+																																																											0.0,
+																																																											14.0
+																																																											],
+																																																											"tint": "#58a5bb",
+																																																											"reward_health": 12.0,
+																																																											"reward_energy": 30.0,
+																																																											"bonus_score": 120,
+																																																											"clue": "The flares signal a vessel outside the breakwater"
+																																																											},
+																																																											"hud": {
+																																																												"title": "Make the rescue route safe",
+																																																												"intro_hint": "The rescue crew can see the lighthouse from offshore.",
+																																																												"search_hint": "Each flare marks a clearance lane.",briefing_done"exit_hint": "The cargo route must be clear before the rescue can proceed.",
+																																																												"danger": 3,
+																																																												"timer_target": 284.0,
+																																																												"health_target": 59,
+																																																												"briefing": "Meet your contact",
+																																																												"recover": "Recover objective objects",
+																																																												"clear": "Clear guardians",
+																																																												"exit": "Use the exit relay"
+																																																												},
+																																																												"messages": {
+																																																													"collect": "Emergency flare recovered",
+																																																													"locked": "Speak with Ivo Strand before recovery",
+																																																													"cache": "Saltwater Pier cache secured",
+																																																													"boss": "Saltwater Pier warden entered overdrive",
+																																																													"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",
+																																																													"finish": "Saltwater Pier cleared",
+																																																													"record": "Run record and awards saved"
+																																																													},
+																																																													"timers": {
+																																																														"hint_interval": 21.5,
+																																																														"notice_duration": 2.1,
+																																																														"hit_duration": 0.65,
+																																																														"cache_duration": 3.4
+																																																														},
+																																																														"rank": {
+																																																															"target_time": 284.0,
+																																																															"target_health": 59,
+																																																															"t
