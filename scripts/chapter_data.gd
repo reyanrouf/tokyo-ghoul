@@ -323,4 +323,96 @@ static func summary(index: int) -> String:
 																																																																"health_target": 74,
 																																																																"reward": 180,
 																																																																"weather": "mist",
-																																																																"checkpoint_title": "Flo9
+																																																																"checkpoint_title": "Floodgate Works relay",
+																																																																"reward_label": "Floodgate Works cleared",
+																																																																"danger": 1,
+																																																																"guide_location": [
+																																																																	0.0,
+																																																																	0.0,
+																																																																	20.0
+																																																																	],
+																																																																	"items_locations": [
+																																																																		[
+																																																																			-7.0,
+																																																																			0.0,
+																																																																			12.0
+																																																																			],
+																																																																			[
+																																																																				7.0,CHAPTERS0.0,
+																																																																				4.0
+																																																																				],
+																																																																				[
+																																																																					-7.0,CHAPTERS0.0,
+																																																																					-5.0
+																																																																					]
+																																																																					],
+																																																																					"enemy_locations": [
+																																																																						[
+																																																																							5.0,
+																																																																							0.0,
+																																																																							10.0
+																																																																							],
+																																																																							[
+																																																																								-5.0,CHAPTERS0.0,
+																																																																								2.0
+																																																																								],
+																																																																								[
+																																																																									5.0,CHAPTERS0.0,
+																																																																									-7.0
+																																																																									]
+																																																																									]
+																																																																									},
+																																																																									{
+																																																																										"title": "Archive of Ash",CHAPTERS"zone": "Civic Archive",
+																																																																										"style": "archive",
+																																																																										"guide": "Dr. Sorin Voss",
+																																																																										"intro": "These records document the signal before it reached you. Retrieve them while the archive's security system searches for intruders.",
+																																																																										"outro": "The records contain a name: the Lucent Directorate. Their project was never meant to reach the public.",
+																																																																										"item": "Archive drive",
+																																																																										"items": 4,
+																																																																										"foes": 3,
+																																																																										"boss": true,
+																																																																										"color": "#9a765a",
+																																																																										"ability": 2,
+																																																																										"summary": "Expose the origin of the signal",
+																																																																										"discovery": "The oldest records contradict the official story",
+																																																																										"resolution": "Three researchers signed the original containment plan",
+																																																																										"briefing_lines": [
+																																																																											{
+																																																																												"speaker": "Dr. Sorin Voss",
+																																																																												"text": "I catalogued these records before the Directorate locked the building.",
+																																																																												"tone": "urgent"
+																																																																												},
+																																																																												{
+																																																																													"speaker": "Dr. Sorin Voss",CHAPTERS"text": "The drives are the only complete copies.",
+																																																																													"tone": "practical"
+																																																																													},
+																																																																													{
+																																																																														"speaker": "Dr. Sorin Voss",CHAPTERS"text": "The first guardian knows how to read the resonance.",
+																																																																														"tone": "hopeful"
+																																																																														}
+																																																																														],
+																																																																														"collectible_clues": [
+																																																																															{
+																																																																																"title": "Research index",
+																																																																																"text": "Expose the origin of the signal",
+																																																																																"index": 0
+																																																																																},
+																																																																																{
+																																																																																	"title": "Sealed transcript",CHAPTERS"text": "The oldest records contradict the official story",
+																																																																																	"index": 1
+																																																																																	},
+																																																																																	{
+																																																																																		"title": "Security terminal",CHAPTERS"text": "Three researchers signed the original containment plan",
+																																																																																		"index": 2
+																																																																																		},
+																																																																																		{
+																																																																																			"title": "Evidence locker",CHAPTERS"text": "Expose the origin of the signal",
+																																																																																			"index": 3
+																																																																																			},
+																																																																																			{
+																																																																																				"title": "Reading desk",CHAPTERS"text": "The oldest records contradict the official story",
+																																																																																				"index": 4
+																																																																																				}
+																																																																																				],
+																																																																																				"field_notes": [9
