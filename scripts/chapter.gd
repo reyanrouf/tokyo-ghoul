@@ -996,5 +996,108 @@ func run_result() -> Dictionary:
 																																																																					"timers": {
 																																																																						"hint_interval": 22.0,
 																																																																						"notice_duration": 2.1,
-																																																																						"hit_duration": 0.65,briefing_done"cache_duration": 3.4
-																																																																						}9
+																																																																						"hit_duration": 0.65,
+																																																																						"cache_duration": 3.4
+																																																																						},
+																																																																						"rank": {
+																																																																							"target_time": 306.0,
+																																																																							"target_health": 56,
+																																																																							"target_combo": 5,
+																																																																							"base_reward": 420,
+																																																																							"perfect_bonus": 221
+																																																																							},
+																																																																							"navigation": {
+																																																																								"bearing_threshold": 0.24,
+																																																																								"vertical_offset": 2.0,
+																																																																								"near_distance": 3.0,
+																																																																								"far_distance": 22.0,
+																																																																								"arrival": "Close to objective",
+																																																																								"ahead": "Ahead",
+																																																																								"left": "Left",
+																																																																								"right": "Right",
+																																																																								"behind": "Behind"
+																																																																								}
+																																																																								},
+																																																																								{
+																																																																									"cache": {
+																																																																										"title": "Directorate Tower field cache",
+																																																																										"position": [
+																																																																											-9.0,
+																																																																											0.0,
+																																																																											16.0
+																																																																											],
+																																																																											"tint": "#bb659d",
+																																																																											"reward_health": 12.0,
+																																																																											"reward_energy": 30.0,
+																																																																											"bonus_score": 140,
+																																																																											"clue": "The tower broadcasts to an underground relay"
+																																																																											},
+																																																																											"hud": {
+																																																																												"title": "Reclaim the city grid",
+																																																																												"intro_hint": "The emergency grid is being held behind access locks.",
+																																																																												"search_hint": "The access tokens can restore the local controls.",
+																																																																												"exit_hint": "Do not let the command guardian reach the relay.",
+																																																																												"danger": 4,
+																																																																												"timer_target": 328.0,
+																																																																												"health_trget": 53,
+																																																																												"briefing": "Meet your contact",
+																																																																												"recover": "Recover objective objects",
+																																																																												"clear": "Clear guardians",
+																																																																												"exit": "Use the exit relay"
+																																																																												},
+																																																																												"messages": {
+																																																																													"collect": "Access token recovered",
+																																																																													"locked": "Speak with Celeste Ray before recovery",
+																																																																													"cache": "Directorate Tower cache secured",
+																																																																													"boss": "Directorate Tower warden entered overdrive",
+																																																																													"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",
+																																																																													"finish": "Directorate Tower cleared",
+																																																																													"record": "Run record and awards saved"
+																																																																													},
+																																																																													"timers": {
+																																																																														"hint_interval": 22.5,
+																																																																														"notice_duration": 2.1,
+																																																																														"hit_duration": 0.65,
+																																																																														"cache_duration": 3.4
+																																																																														},
+																																																																														"rank": {
+																																																																															"target_time": 328.0,
+																																																																															"target_health": 53,
+																																																																															"target_combo": 6,
+																																																																															"base_reward": 460,
+																																																																															"perfect_bonus": 233
+																																																																															},
+																																																																															"navigation": {
+																																																																																"bearing_threshold": 0.24,
+																																																																																"vertical_offset": 2.0,
+																																																																																"near_distance": 3.0,
+																																																																																"far_distance": 22.0,
+																																																																																"arrival": "Close to objective",
+																																																																																"ahead": "Ahead",
+																																																																																"left": "Left",
+																																																																																"right": "Right",
+																																																																																"behind": "Behind"
+																																																																																}
+																																																																																},
+																																																																																{
+																																																																																	"cache": {
+																																																																																		"title": "Mountain Vault field cache",
+																																																																																		"position": [
+																																																																																			9.0,
+																																																																																			0.0,
+																																																																																			14.0
+																																																																																			],
+																																																																																			"tint": "#7a9f83",
+																																																																																			"reward_health": 12.0,
+																																																																																			"reward_energy": 30.0,
+																																																																																			"bonus_score": 150,
+																																																																																			"clue": "every seal closes a different resonance channel"
+																																																																																			},
+																																																																																			"hud": {
+																																																																																				"title": "Stabilize the containment vault",
+																																																																																				"intro_hint": "The vault seals hold the resonance inside separate channels.",
+																																																																																				"search_hint": "Recover all seals before reaching the gate.",briefing_done"exit_hint": "Containment is still possible.",
+																																																																																				"danger": 4,
+																																																																																				"timer_target": 350.0,
+																																																																																				"health_target": 50,
+																																																																																				"briefi9
