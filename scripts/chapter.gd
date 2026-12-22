@@ -1096,8 +1096,90 @@ func run_result() -> Dictionary:
 																																																																																			"hud": {
 																																																																																				"title": "Stabilize the containment vault",
 																																																																																				"intro_hint": "The vault seals hold the resonance inside separate channels.",
-																																																																																				"search_hint": "Recover all seals before reaching the gate.",briefing_done"exit_hint": "Containment is still possible.",
+																																																																																				"search_hint": "Recover all seals before reaching the gate.",
+																																																																																				"exit_hint": "Containment is still possible.",
 																																																																																				"danger": 4,
 																																																																																				"timer_target": 350.0,
 																																																																																				"health_target": 50,
-																																																																																				"briefi9
+																																																																																				"briefing": "Meet your contact",
+																																																																																				"recover": "Recover objective objects",
+																																																																																				"clear": "Clear guardians",
+																																																																																				"exit": "Use the exit relay"
+																																																																																				},
+																																																																																				"messages": {
+																																																																																					"collect": "Containment seal recovered",
+																																																																																					"locked": "Speak with Dr. Sorin Voss before recovery",
+																																																																																					"cache": "Mountain Vault cache secured",
+																																																																																					"boss": "Mountain Vault warden entered overdrive",
+																																																																																					"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",
+																																																																																					"finish": "Mountain Vault cleared",
+																																																																																					"record": "Run record and awards saved"
+																																																																																					},
+																																																																																					"tiimers": {
+																																																																																						"hint_interval": 23.0,
+																																																																																						"notice_duration": 2.1,
+																																																																																						"hit_duration": 0.65,
+																																																																																						"cache_duration": 3.4
+																																																																																						},
+																																																																																						"rank": {
+																																																																																							"target_time": 350.0,
+																																																																																							"target_health": 50,
+																																																																																							"target_combo": 6,
+																																																																																							"base_reward": 500,
+																																																																																							"perfect_bonus": 245
+																																																																																							},
+																																																																																							"navigation": {
+																																																																																								"bearing_threshold": 0.24,
+																																																																																								"vertical_offset": 2.0,
+																																																																																								"near_distance": 3.0,
+																																																																																								"far_distance": 22.0,
+																																																																																								"arrival": "Close to objective",
+																																																																																								"ahead": "Ahead",
+																																																																																								"left": "Left",
+																																																																																								"right": "Right",
+																																																																																								"behind": "Behind"
+																																																																																								}
+																																																																																								},{
+																																																																																									"cache": {
+																																																																																										"title": "The Resonance Chamber field cache",
+																																																																																										"position": [
+																																																																																											-9.0,
+																																																																																											0.0,
+																																																																																											12.0
+																																																																																											],
+																																																																																											"tint": "#e9b782",
+																																																																																											"reward_health": 12.0,
+																																																																																											"reward_energy": 30.0,
+																																																																																											"bonus_score": 160,
+																																																																																											"clue": "The final anchor closes the last active channel"
+																																																																																											},
+																																																																																											"hud": {
+																																																																																												"title": "Contain the resonance permanently",
+																																																																																												"intro_hint": "The anchors can close the transmitter without destroying the tower.",
+																																																																																												"search_hint": "Keep your own thoughts separate from the network.",
+																																																																																												"exit_hint": "Once the guardian falls, use the final relay.",
+																																																																																												"danger": 4,
+																																																																																												"timer_target": 372.0,
+																																																																																												"health_target": 47,
+																																																																																												"briefing": "Meet your contact",
+																																																																																												"recover": "Recover objective objects",
+																																																																																												"clear": "Clear guardians",
+																																																																																												"exit": "Use the exit relay"
+																																																																																												},
+																																																																																												"messages": {
+																																																																																													"colect": "Resonance anchor recovered",
+																																																																																													"locked": "Speak with Mina Vale before recovery",
+																																																																																													"cache": "The Resonance Chamber cache secured",
+																																																																																													"boss": "The Resonance Chamber warden entered overdrive",
+																																																																																													"exit_locked": "Complete the required objectives. The optional cache is not mandatory.",
+																																																																																													"finish": "The Resonance Chamber cleared",
+																																																																																													"record": "Run record and awards saved"
+																																																																																													},
+																																																																																													"timers": {
+																																																																																														"hint_interval": 23.5,
+																																																																																														"notice_duration": 2.1,
+																																																																																														"hit_duration": 0.65,
+																																																																																														"cache_duration": 3.4
+																																																																																														},
+																																																																																														"ra
+"col9
