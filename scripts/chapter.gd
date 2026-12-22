@@ -138,7 +138,7 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("pause"):
 			if dialogue_open:
 				_end_dialogue()
-				elif not finished and player.health > 0:
+			elif not finished and player.health > 0:
 				_pause(not overlay_open)
 				if Input.is_action_just_pressed("interact") and not overlay_open:
 					if dialogue_open:
@@ -195,8 +195,8 @@ func _interact(m: Node3D) -> void:
 						briefing_done = true
 						_spawn_enemies()
 						)
-					"item":
-					if not briefing_done:
+			"item":
+				if not briefing_done:
 						_notice("Speak to "+data.guide+" first.")
 						returnm.active = false
 						m.hide()
@@ -204,8 +204,8 @@ func _interact(m: Node3D) -> void:
 						sound.play("pickup")
 						player.restore()
 						_notice(str(challenge.messages.collect))
-						"cache":
-						if optional_cache:
+			"cache":
+					if optional_cache:
 							return
 							optional_cache = true
 							m.active = false
@@ -214,7 +214,7 @@ func _interact(m: Node3D) -> void:
 							player.energy = minf(100,player.energy+float(challenge.cache.reward_energy))
 							sound.play("pickup")
 							_notice(str(challenge.messages.cache))
-							"exit":
+			"exit":
 							if not briefing_done or collected < data.items or defeated < _total_foes():
 								_notice(str(challenge.messages.exit_locked))
 								return
@@ -1181,5 +1181,35 @@ func run_result() -> Dictionary:
 																																																																																														"hit_duration": 0.65,
 																																																																																														"cache_duration": 3.4
 																																																																																														},
-																																																																																														"ra
-"col9
+																																																																																														"rank": {
+																																																																																															"target_time": 372.0,
+																																																																																															"target_health": 47,
+																																																																																															"target_combo": 6,
+																																																																																															"base_reward": 540,
+																																																																																															"perfect_bonus": 257
+																																																																																															},
+																																																																																															"navigation": {
+																																																																																																"bearing_threshold": 0.24,
+																																																																																																"vertical_offset": 2.0,
+																																																																																																"near_distance": 3.0,
+																																																																																																"far_distance": 22.0,
+																																																																																																"arrival": "Close to objective",
+																																																																																																"ahead": "Ahead",
+																																																																																																"left": "Left",
+																																																																																																"right": "Right",
+																																																																																																"behind": "Behind"
+																																																																																																}
+																																																																																																}
+																																																																																																]
+																																																																																																
+func run_rank() -> String:
+	var checks := 0
+	if run_time <= float(challenge.rank.target_time):
+		checks += 1
+		if player.health >= float(challenge.rank.target_health):
+			checks += 1
+			if player.best_combo >= int(challenge.rank.target_combo) or data.foes==0:
+				checks += 1
+				if optional_cache:
+					checks += 1
+					return ["C","B","A","A+","S"][checks]
