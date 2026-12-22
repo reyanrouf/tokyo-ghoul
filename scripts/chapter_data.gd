@@ -60,4 +60,124 @@ static func summary(index: int) -> String:
 													"index": 0
 													},
 													{
-														"ti
+														"tiitle": "Train timetable",
+														"text": "Investigate the vanished night train",
+														"index": 0
+														},
+														{
+															"title": "Abandoned ticket booth",
+															"text": "The tracks carried a frequency nobody authorized",
+															"index": 1
+															},
+															{
+																"title": "Rain shelter",
+																"text": "The signal cabinet shows a pulse at 03 seconds per cycle",
+																"index": 2
+																},
+																{
+																	"title": "Track inspection hatch",
+																	"text": "Investigate the vanished night train",
+																	"index": 3
+																	},
+																	{
+																		"title": "Signal cabinet",
+																		"text": "The tracks carried a frequency nobody authorized",
+																		"index": 4
+																		}
+																		],
+																		"field_notes": [
+																			{
+																				"heading": "Tactical note",
+																				"text": "Follow the cyan guide and recover the glowing signal fragments."
+																				},
+																				{
+																					"heading": "Ability",
+																					"text": "Movement and interaction"
+																					},
+																					{
+																						"heading": "Objective",
+																						"text": "Investigate the vanished night train"
+																						},
+																						{
+																							"heading": "Evidence",
+																							"text": "The tracks carried a frequency nobody authorized"
+																							}
+																							],
+																							"time_target": 130.0,
+																							"health_target": 80,
+																							"reward": 100,
+																							"weather": "rain",
+																							"checkpoint_title": "Rainline Station relay",
+																							"reward_label": "Rainline Station cleared",
+																							"danger": 1,
+																							"guide_location": [
+																								0.0,
+																								0.0,
+																								20.0
+																								],
+																								"items_locations": [
+																									[
+																										-7.0,
+																										0.0,
+																										12.0
+																										],
+																										[
+																											7.0,
+																											0.0,
+																											4.0
+																											],
+																											[
+																												-7.0,
+																												0.0,
+																												-5.0
+																												]
+																												],
+																												"enemy_locations": []
+																												},
+																												{
+																													"title": "A City in Hiding",
+																													"zone": "Glassmarket",
+																													"style": "market",
+																													"guide": "Ivo Strand",
+																													"intro": "The night traders have disappeared. Find their sealed supply cases and help the remaining courier escape.",
+																													"outro": "Ivo reveals a hidden route into the city archives. Someone is tracking every person affected by the signal.",
+																													"item": "Supply case",
+																													"items": 3,
+																													"foes": 2,
+																													"boss": false,
+																													"color": "#d88d50",
+																													"ability": 1,
+																													"summary": "Recover supplies without losing the courier",
+																													"discovery": "The market vendors organized a discreet escape route",
+																													"resolution": "The missing deliveries were redirected by the Directorate",
+																													"briefing_lines": [
+																														{
+																															"speaker": "Ivo Strand",
+																															"text": "The market needs a safe route more than another fight.",
+																															"tone": "urgent"
+																															},
+																															{
+																																"speaker": "Ivo Strand",
+																																"text": "Look for the seals on the supply cases.",
+																																"tone": "practical"
+																																},
+																																{
+																																	"speaker": "Ivo Strand",
+																																	"text": "Take the cargo route once the guardians are gone.",
+																																	"tone": "hopeful"
+																																	}
+																																	],
+																																	"collectible_clues": [
+																																		{
+																																			"title": "Vendor ledger",
+																																			"text": "Recover supplies without losing the courier",
+																																			"index": 0
+																																			},
+																																			{
+																																				"title": "Courier case",
+																																				"text": "The market vendors organized a discreet escape route",
+																																				"index": 1
+																																				},
+																																				{
+																																					
+																																					"tit9
