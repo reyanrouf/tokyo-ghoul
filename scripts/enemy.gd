@@ -67,265 +67,306 @@ func _update_label() -> void:
 	title_label.visible = bool(Campaign.settings.show_enemy_labels)
 																						
 func _physics_process(delta: float) -> void:
-																if not active or not is_instance_valid(player) or player.locked:
-																	return
-																		clock += delta
-																			cooldown = maxf(cooldown-delta,0)
-																				stunned = maxf(stunned-delta,0)
-																					var offset := player.global_position-global_position
-																						offset.y = 0
-																							var distance := offset.length()
-																								var reach := float(profile.reach)
-																									if distance > 0.05:
-																										body_visual.rotation.y = atan2(-offset.x,-offset.z)
-																											if not is_on_floor():
-																												velocity.y -= float(profile.gravity)*delta
-																													else:
-																														velocity.y = -0.1
-																															if stunned > 0:
-																																velocity.x = 0
-																																	velocity.z = 0
-																																		elif windup > 0:
-																																			windup -= delta
-																																				velocity.x = 0
-																																					velocity.z = 0
-																																						if windup <= 0:
-																																							if distance < reach+float(profile.attack_arc):
-																																								player.hurt(float(profile.damage)*Campaign.difficulty_multiplier()*(float(profile.enrage_damage) if phase_two else 1.0))
-																																									cooldown = float(profile.cooldown)
-																																										elif distance <= reach and cooldown <= 0:
-																																											windup = float(profile.attack_windup)*(float(profile.enrage_windup) if phase_two else 1.0)
-																																												velocity.x = 0
-																																													velocity.z = 0
-																																														elif distance < float(profile.aggro) and distance > reach:
-																																															var speed := float(profile.speed)*(float(profile.enrage_speed) if phase_two else 1.0)
-																																																	velocity.x = offset.normalized().x*speed
-																																																			velocity.z = offset.normalized().z*speed
-																																																				else:
-																																																							velocity.x = 0
-																																																									velocity.z = 0
-																																																											if distance >= float(profile.aggro):
-																																																															_patrol()
-																																																																body_visual.scale.y = float(profile.scale)*(1.10 if windup > 0 else 1.0)
-																																																																	warning.visible = windup > 0
-																																																																		move_and_slide()
-																																																																			_animate_limbs(delta)
+	if not active or not is_instance_valid(player) or player.locked:
+		return
+	clock += delta
+	cooldown = maxf(cooldown-delta,0)
+	stunned = maxf(stunned-delta,0)
+	var offset := player.global_position-global_position
+	offset.y = 0
+	var distance := offset.length()
+	var reach := float(profile.reach)
+	if distance > 0.05:
+		body_visual.rotation.y = atan2(-offset.x,-offset.z)
+	if not is_on_floor():
+		velocity.y -= float(profile.gravity)*delta
+	else:
+		velocity.y = -0.1
+	if stunned > 0:
+		velocity.x = 0
+		velocity.z = 0
+	elif windup > 0:
+		windup -= delta
+		velocity.x = 0
+		velocity.z = 0
+		if windup <= 0:
+			if distance < reach+float(profile.attack_arc):
+				player.hurt(float(profile.damage)*Campaign.difficulty_multiplier()*(float(profile.enrage_damage) if phase_two else 1.0))
+			cooldown = float(profile.cooldown)
+		elif distance <= reach and cooldown <= 0:
+			windup = float(profile.attack_windup)*(float(profile.enrage_windup) if phase_two else 1.0)
+			velocity.x = 0
+			velocity.z = 0
+		elif distance < float(profile.aggro) and distance > reach:
+			var speed := float(profile.speed)*(float(profile.enrage_speed) if phase_two else 1.0)
+			velocity.x = offset.normalized().x*speed
+			velocity.z = offset.normalized().z*speed
+		else:
+			velocity.x = 0
+			velocity.z = 0
+			if distance >= float(profile.aggro):
+				_patrol()
+		body_visual.scale.y = float(profile.scale)*(1.10 if windup > 0 else 1.0)
+		warning.visible = windup > 0
+		move_and_slide()
+		_animate_limbs(delta)
 																																																																			
-																																																																			func take_damage(amount: float) -> void:
-																																																																					if not active:
-																																																																								return
-																																																																									hp = maxf(0,hp-amount)
-																																																																										stunned = float(profile.stun)
-																																																																											windup = 0.0
-																																																																												if not phase_two and hp > 0 and hp/max_hp <= float(profile.enrage_at):
-																																																																															phase_two = true
-																																																																																	cooldown = float(profile.recovery)
-																																																																																			phase_changed.emit()
-																																																																																				_update_label()
-																																																																																					if hp <= 0:
-																																																																																								active = false
-																																																																																										defeated.emit()
-																																																																																												queue_free()
+func take_damage(amount: float) -> void:
+	if not active:
+		return
+	hp = maxf(0,hp-amount)
+	stunned = float(profile.stun)
+	windup = 0.0
+	if not phase_two and hp > 0 and hp/max_hp <= float(profile.enrage_at):
+		phase_two = true
+		cooldown = float(profile.recovery)
+		phase_changed.emit()
+	_update_label()
+	if hp <= 0:
+		active = false
+		defeated.emit()
+		queue_free()
 																																																																																												
-																																																																																												func _record_spawn() -> void:
-																																																																																														spawn_point = global_position
+func _record_spawn() -> void:
+	spawn_point = global_position
 																																																																																														
-																																																																																														func _patrol() -> void:
-																																																																																																var offset := spawn_point+Vector3(sin(clock*.35),0,cos(clock*.35))*float(profile.patrol_radius)-global_position
-																																																																																																	offset.y = 0
-																																																																																																		if offset.length()>0.25:
-																																																																																																					var direction := offset.normalized()
-																																																																																																							velocity.x = direction.x*float(profile.patrol_speed)
-																																																																																																									velocity.z = direction.z*float(profile.patrol_speed)
-																																																																																																											body_visual.rotation.y = atan2(-direction.x,-direction.z)
+func _patrol() -> void:
+	var offset := spawn_point+Vector3(sin(clock*.35),0,cos(clock*.35))*float(profile.patrol_radius)-global_position
+	offset.y = 0
+	if offset.length()>0.25:
+		var direction := offset.normalized()
+		velocity.x = direction.x*float(profile.patrol_speed)
+		velocity.z = direction.z*float(profile.patrol_speed)
+		body_visual.rotation.y = atan2(-direction.x,-direction.z)
 																																																																																																											
-																																																																																																											func _animate_limbs(delta: float) -> void:
-																																																																																																													locomotion += delta*6.0
-																																																																																																														var movement := Vector2(velocity.x,velocity.z).length()
-																																																																																																															for index in range(limbs.size()):
-																																																																																																																		var side := -1.0 if index==0 else 1.0
-																																																																																																																				var target := -1.35 if windup>0 else sin(locomotion)*minf(1,movement*.3)*side
-																																																																																																																						limbs[index].rotation.x = lerpf(limbs[index].rotation.x,target,minf(1,delta*12))
+func _animate_limbs(delta: float) -> void:
+	locomotion += delta*6.0
+	var movement := Vector2(velocity.x,velocity.z).length()
+	for index in range(limbs.size()):
+		var side := -1.0 if index==0 else 1.0
+		var target := -1.35 if windup>0 else sin(locomotion)*minf(1,movement*.3)*side
+		limbs[index].rotation.x = lerpf(limbs[index].rotation.x,target,minf(1,delta*12))
 																																																																																																																						
-																																																																																																																						const ENEMY_PROFILES = [
-																																																																																																																								[
-																																																																																																																											{
-																																																																																																																															"name": "Sentinel / Rainline Station",
-																																																																																																																																		"short_name": "SENTINEL",active			"level": 0,
-																																																																																																																																					"max_hp": 44,
-																																																																																																																																								"damage": 6.0,
-																																																																																																																																											"speed": 2.0,
-																																																																																																																																														"reach": 1.55,
-																																																																																																																																																	"attack_windup": 0.46,
-																																																																																																																																																				"cooldown": 1.3,
-																																																																																																																																																							"aggro": 19,
-																																																																																																																																																										"stun": 0.22,
-																																																																																																																																																													"gravity": 18.0,
-																																																																																																																																																																"scale": 1.0,
-																																																																																																																																																																			"shell": "#53697a",
-																																																																																																																																																																						"eye": "#ed647b",
-																																																																																																																																																																									"metallic": 0.35,
-																																																																																																																																																																												"arm_size": [
-																																																																																																																																																																																	0.24,
-																																																																																																																																																																																					0.7,
-																																																																																																																																																																																									0.28
-																																																																																																																																																																																												],
-																																																																																																																																																																																															"visor_width": 0.31,
-																																																																																																																																																																																																		"enrage_at": 0.25,
-																																																																																																																																																																																																					"enrage_speed": 1.07,
-																																																																																																																																																																																																								"enrage_damage": 1.0,
-																																																																																																																																																																																																											"enrage_windup": 0.95,
-																																																																																																																																																																																																														"patrol_radius": 1.7,
-																																																																																																																																																																																																																	"patrol_speed": 0.7,
-																																																																																																																																																																																																																				"recovery": 0.8,
-																																																																																																																																																																																																																							"telegraph_color": "#ffcf82",
-																																																																																																																																																																																																																										"armor_color": "#354650",
-																																																																																																																																																																																																																													"attack_arc": 0.75
-																																																																																																																																																																																																																															},
-																																																																																																																																																																																																																																	{
-																																																																																																																																																																																																																																					"name": "Striker / Rainline Station",
-																																																																																																																																																																																																																																								"short_name": "STRIKER",
-																																																																																																																																																																																																																																											"level": 0,
-																																																																																																																																																																																																																																														"max_hp": 53,
-																																																																																																																																																																																																																																																	"damage": 6.6,
-																																																																																																																																																																																																																																																				"speed": 2.4,
-																																																																																																																																																																																																																																																							"reach": 1.63,
-																																																																																																																																																																																																																																																										"attack_windup": 0.39,
-																																																																																																																																																																																																																																																													"cooldown": 1.2,
-																																																																																																																																																																																																																																																																"aggro": 19,
-																																																																																																																																																																																																																																																																			"stun": 0.22,
-																																																																																																																																																																																																																																																																						"gravity": 18.0,
-																																																																																																																																																																																																																																																																									"scale": 1.0,
-																																																																																																																																																																																																																																																																												"shell": "#53697a",
-																																																																																																																																																																																																																																																																															"eye": "#ed647b",
-																																																																																																																																																																																																																																																																																		"metallic": 0.35,
-																																																																																																																																																																																																																																																																																					"arm_size": [
-																																																																																																																																																																																																																																																																																										0.275,
-																																																																																																																																																																																																																																																																																														0.7,
-																																																																																																																																																																																																																																																																																																		0.28
-																																																																																																																																																																																																																																																																																																					],
-																																																																																																																																																																																																																																																																																																								"visor_width": 0.345,
-																																																																																																																																																																																																																																																																																																											"enrage_at": 0.25,
-																																																																																																																																																																																																																																																																																																														"enrage_speed": 1.07,
-																																																																																																																																																																																																																																																																																																																	"enrage_damage": 1.0,
-																																																																																																																																																																																																																																																																																																																				"enrage_windup": 0.95,
-																																																																																																																																																																																																																																																																																																																							"patrol_radius": 2.2,
-																																																																																																																																																																																																																																																																																																																										"patrol_speed": 0.84,
-																																																																																																																																																																																																																																																																																																																													"recovery": 0.9,
-																																																																																																																																																																																																																																																																																																																																"telegraph_color": "#ffcf82",
-																																																																																																																																																																																																																																																																																																																																			"armor_color": "#354650",
-																																																																																																																																																																																																																																																																																																																																						"attack_arc": 0.75
-																																																																																																																																																																																																																																																																																																																																								},
-																																																																																																																																																																																																																																																																																																																																										{
-																																																																																																																																																																																																																																																																																																																																														"name": "Warden / Rainline Station",
-																																																																																																																																																																																																																																																																																																																																																	"short_name": "WARDEN",
-																																																																																																																																																																																																																																																																																																																																																				"level": 0,
-																																																																																																																																																																																																																																																																																																																																																							"max_hp": 150,
-																																																																																																																																																																																																																																																																																																																																																										"damage": 16.0,
-																																																																																																																																																																																																																																																																																																																																																													"speed": 2.8,
-																																																																																																																																																																																																																																																																																																																																																																"reach": 2.1,
-																																																																																																																																																																																																																																																																																																																																																																			"attack_windup": 0.72,
-																																																																																																																																																																																																																																																																																																																																																																						"cooldown": 1.65,
-																																																																																																																																																																																																																																																																																																																																																																									"aggro": 19,
-																																																																																																																																																																																																																																																																																																																																																																												"stun": 0.18,
-																																																																																																																																																																																																																																																																																																																																																																															"gravity": 18.0,
-																																																																																																																																																																																																																																																																																																																																																																																		"scale": 1.5,
-																																																																																																																																																																																																																																																																																																																																																																																					"shell": "#53697a",
-																																																																																																																																																																																																																																																																																																																																																																																								"eye": "#ff934e",
-																																																																																																																																																																																																																																																																																																																																																																																											"metallic": 0.58,
-																																																																																																																																																																																																																																																																																																																																																																																														"arm_size": [
-																																																																																																																																																																																																																																																																																																																																																																																																			0.31,
-																																																																																																																																																																																																																																																																																																																																																																																																							0.7,
-																																																																																																																																																																																																																																																																																																																																																																																																											0.28
-																																																																																																																																																																																																																																																																																																																																																																																																														],
-																																																																																																																																																																																																																																																																																																																																																																																																																	"visor_width": 0.38,
-																																																																																																																																																																																																																																																																																																																																																																																																																				"enrage_at": 0.48,
-																																																																																																																																																																																																																																																																																																																																																																																																																							"enrage_speed": 1.25,
-																																																																																																																																																																																																																																																																																																																																																																																																																										"enrage_damage": 1.25,
-																																																																																																																																																																																																																																																																																																																																																																																																																													"enrage_windup": 0.8,
-																																																																																																																																																																																																																																																																																																																																																																																																																																"patrol_radius": 2.7,
-																																																																																																																																																																																																																																																																																																																																																																																																																																			"patrol_speed": 0.98,
-																																																																																																																																																																																																																																																																																																																																																																																																																																						"recovery": 1.0,
-																																																																																																																																																																																																																																																																																																																																																																																																																																									"telegraph_color": "#ffcf82",
-																																																																																																																																																																																																																																																																																																																																																																																																																																												"armor_color": "#354650",
-																																																																																																																																																																																																																																																																																																																																																																																																																																															"attack_arc": 1.0
-																																																																																																																																																																																																																																																																																																																																																																																																																																																	}
-																																																																																																																																																																																																																																																																																																																																																																																																																																																		],
-																																																																																																																																																																																																																																																																																																																																																																																																																																																			[
-																																																																																																																																																																																																																																																																																																																																																																																																																																																						{
-																																																																																																																																																																																																																																																																																																																																																																																																																																																										"name": "Sentinel / Glassmarket",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																													"short_name": "SENTINEL",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																"level": 1,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																			"max_hp": 49,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																						"damage": 6.5,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																									"speed": 2.025,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																												"reach": 1.55,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																															"attack_windup": 0.46,ed": 2.425,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		"reach": 1.63,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					"attack_windup": 0.39,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																								"cooldown": 1.2,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																											"aggro": 19,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														"stun": 0.22,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	"gravity": 18.0,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																				"scale": 1.0,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																							"shell": "#947452",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										"eye": "#ed647b",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																													"metallic": 0.35,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																"arm_size": [
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					0.275,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																									0.7,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																													0.28
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																],
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																			"visor_width": 0.345,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						"enrage_at": 0.25,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																									"enrage_speed": 1.07,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																												"enrage_damage": 1.0,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																															"enrag e_windup": 0.95,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		"patrol_radius": 2.2,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					"patrol_speed": 0.84,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																								"recovery":  0.9,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																											"telegraph_color": "#ffcf82",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														"armor_color": "#354650",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	"attack_arc": 0.75
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																			},
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					{
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																									"name": "Warden / Glassmarket",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																												"short_name": "WARDEN",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																															"level": 1,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		"max_hp": 164,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					damage": 16.8,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																								"speed": 2.825,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																											"reach": 2.1,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														"attack_windup": 0.72,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	"cooldown":9
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					"aggro": 19,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																								"stun": 0.22,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																											"gravity": 18.0,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														"scale": 1.0,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	"shell": "#947452",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																				"eye": "#ed647b",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																							"metallic": 0.35,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										"arm_size": [
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																															0.24,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																			0.7,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																							0.28
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										],
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																													"visor_width": 0.31,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																"enrage_at": 0.25,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																			"enrage_speed": 1.07,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						"enrage_damage": 1.0,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																									"enrage_windup": 0.95,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																												"patrol_radius": 1.7,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																															"patrol_speed": 0.7,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		"recovery": 0.8,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					"telegraph_color": "#ffcf82",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																								"armor_color": "#354650",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																											"attack_arc": 0.75
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																													},
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																															{
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																			"name": "Striker / Glassmarket",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						"short_name": "STRIKER",
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																									"level": 1,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																												"max_hp": 58,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																															"damage": 7.1,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		"spe
+const ENEMY_PROFILES = [
+	[
+		{
+			"name": "Sentinel / Rainline Station",
+			"short_name": "SENTINEL",
+			"level": 0,
+			"max_hp": 44,
+			"damage": 6.0,
+			"speed": 2.0,
+			"reach": 1.55,
+			"attack_windup": 0.46,
+			"cooldown": 1.3,
+			"aggro": 19,
+			"stun": 0.22,
+			"gravity": 18.0,
+			"scale": 1.0,
+			"shell": "#53697a",
+			"eye": "#ed647b",
+			"metallic": 0.35,
+			"arm_size": [
+				0.24,
+				0.7,
+				0.28
+			],
+			"visor_width": 0.31,
+			"enrage_at": 0.25,
+			"enrage_speed": 1.07,
+			"enrage_damage": 1.0,
+			"enrage_windup": 0.95,
+			"patrol_radius": 1.7,
+			"patrol_speed": 0.7,
+			"recovery": 0.8,
+			"telegraph_color": "#ffcf82",
+			"armor_color": "#354650",
+			"attack_arc": 0.75
+		},
+		{
+			"name": "Striker / Rainline Station",
+			"short_name": "STRIKER",
+			"level": 0,
+			"max_hp": 53,
+			"damage": 6.6,
+			"speed": 2.4,
+			"reach": 1.63,
+			"attack_windup": 0.39,
+			"cooldown": 1.2,
+			"aggro": 19,
+			"stun": 0.22,
+			"gravity": 18.0,
+			"scale": 1.0,
+			"shell": "#53697a",
+			"eye": "#ed647b",
+			"metallic": 0.35,
+			"arm_size": [
+				0.275,
+				0.7,
+				0.28
+			],
+			"visor_width": 0.345,
+			"enrage_at": 0.25,
+			"enrage_speed": 1.07,
+			"enrage_damage": 1.0,
+			"enrage_windup": 0.95,
+			"patrol_radius": 2.2,
+			"patrol_speed": 0.84,
+			"recovery": 0.9,
+			"telegraph_color": "#ffcf82",
+			"armor_color": "#354650",
+			"attack_arc": 0.75
+		},
+		{
+			"name": "Warden / Rainline Station",
+			"short_name": "WARDEN",
+			"level": 0,
+			"max_hp": 150,
+			"damage": 16.0,
+			"speed": 2.8,
+			"reach": 2.1,
+			"attack_windup": 0.72,
+			"cooldown": 1.65,
+			"aggro": 19,
+			"stun": 0.18,
+			"gravity": 18.0,
+			"scale": 1.5,
+			"shell": "#53697a",
+			"eye": "#ff934e",
+			"metallic": 0.58,
+			"arm_size": [
+				0.31,
+				0.7,
+				0.28
+			],
+			"visor_width": 0.38,
+			"enrage_at": 0.48,
+			"enrage_speed": 1.25,
+			"enrage_damage": 1.25,
+			"enrage_windup": 0.8,
+			"patrol_radius": 2.7,
+			"patrol_speed": 0.98,
+			"recovery": 1.0,
+			"telegraph_color": "#ffcf82",
+			"armor_color": "#354650",
+			"attack_arc": 1.0
+		}
+	],
+	[
+		{
+			"name": "Sentinel / Glassmarket",
+			"short_name": "SENTINEL",
+			"level": 1,
+			"max_hp": 49,
+			"damage": 6.5,
+			"speed": 2.025,
+			"reach": 1.55,
+			"attack_windup": 0.46,
+			"cooldown": 1.3,
+			"aggro": 19,
+			"stun": 0.22,
+			"gravity": 18.0,
+			"scale": 1.0,
+			"shell": "#947452",
+			"eye": "#ed647b",
+			"metallic": 0.35,
+			"arm_size": [
+				0.275,
+				0.7,
+				0.28
+			],
+			"visor_width": 0.345,
+			"enrage_at": 0.25,
+			"enrage_speed": 1.07,
+			"enrage_damage": 1.0,
+			"enrag e_windup": 0.95,
+			"patrol_radius": 2.2,
+			"patrol_speed": 0.84,
+			"recovery":  0.9,
+			"telegraph_color": "#ffcf82",
+			"armor_color": "#354650",
+			"attack_arc": 0.75
+		},
+		{
+			"name": "Warden / Glassmarket",
+			"short_name": "WARDEN",
+			"level": 1,
+			"max_hp": 164,
+			"damage": 16.8,
+			"speed": 2.825,
+			"reach": 2.1,
+			"attack_windup": 0.72,
+			"cooldown":1.65,
+			"stun": 0.18,
+			"gravity": 18.0,
+			"scale": 1.5,
+						"shell": "#947452",
+									"eye": "#ff934e",
+												"metallic": 0.58,
+															"arm_size": [
+																				0.31,
+																								0.7,
+																												0.28
+																															],
+																																		"visor_width": 0.38,
+																																					"enrage_at": 0.48,
+																																								"enrage_speed": 1.25,
+																																											"enrage_damage": 1.25,
+																																														"enrage_windup": 0.8,
+																																																	"patrol_radius": 2.7,
+																																																				"patrol_speed": 0.98,
+																																																							"recovery": 1.0,
+																																																										"telegraph_color": "#ffcf82",
+																																																													"armor_color": "#354650",
+																																																																"attack_arc": 1.0
+																																																																		}
+																																																																			],
+																																																																				[
+																																																																							{
+																																																																											"name": "Sentinel / Floodgate Works",
+																																																																														"short_name": "SENTINEL",
+																																																																																	"level": 2,
+																																																																																				"max_hp": 54,
+																																																																																							"damage": 7.0,
+																																																																																										"speed": 2.05,
+																																																																																													"reach": 1.55,
+																																																																																																"attack_windup": 0.46,
+																																																																																																			"cooldown": 1.3,
+																																																																																																						"aggro": 19,
+																																																																																																									"stun": 0.22,
+																																																																																																												"gravity": 18.0,
+																																																																																																															"scale": 1.0,
+																																																																																																																		"shell": "#427879",
+																																																																																																																					"eye": "#ed647b",
+																																																																																																																								"metallic": 0.35,
+																																																																																																																											"arm_size": [
+																																																																																																																																0.24,
+																																																																																																																																				0.7,
+																																																																																																																																								0.28
+																																																																																																																																											],
+																																																																																																																																														"visor_width": 0.31,
+																																																																																																																																																	"enrage_at": 0.25,
+																																																																																																																																																				"enrage_speed": 1.07,
+																																																																																																																																																							"enrage_damage": 1.0,
+																																																																																																																																																										"enrage_windup": 0.95,
+																																																																																																																																																													"patrol_radius": 1.7,
+																																																																																																																																																																"patrol_speed": 0.7,
+																																																																																																																																																																			"recovery": 0.8,
+																																																																																																																																																																						"telegraph_color": "#ffcf82",
+																																																																																																																																																																									"armor_color": "#354650",
+																																																																																																																																																																												"attack_arc": 0.75
+																																																																																																																																																																														},
+																																																																																																																																																																																{
+																																																																																																																																																																																				"name": "Striker / Floodgate Works",
+																																																																																																																																																																																							"short_name": "STRIKER",
+																																																																																																																																																																																										"level": 2,
+																																																																																																																																																																																													"max_hp": 63,
+																																																																																																																																																																																																"damage": 7.6,
+																																																																																																																																																																																																			"speed": 2.45,
+																																																																																																																																																																																																						"reach": 1.63,
+																																																																																																																																																																																																									"attack_windup": 0.39,
+																																																																																																																																																																																																												"cooldown": 1.2,
+																																																																																																																																																																																																															"aggro": 19,
+																																																																																																																																																																																																																		"stun": 0.22,
+																																																																																																																																																																																																																					"gravity": 18.0,
+																																																																																																																																																																																																																								"scale": 1.9
