@@ -415,4 +415,124 @@ static func summary(index: int) -> String:
 																																																																																				"index": 4
 																																																																																				}
 																																																																																				],
-																																																																																				"field_notes": [9
+																																																																																				"field_notes": [
+																																																																																					{
+																																																																																						"heading": "Tactical note",
+																																																																																						"text": "Use cover near the side structures and keep the central corridor clear."
+																																																																																						},
+																																																																																						{
+																																																																																							"heading": "Ability",CHAPTERS"text": "Surge and combos"
+																																																																																							},
+																																																																																							{
+																																																																																								"heading": "Objective",CHAPTERS"text": "Expose the origin of the signal"
+																																																																																								},
+																																																																																								{
+																																																																																									"heading": "Evidence",CHAPTERS"text": "The oldest records contradict the official story"
+																																																																																									}
+																																																																																									],
+																																																																																									"time_target": 196.0,
+																																																																																									"health_target": 71,
+																																																																																									"reward": 220,
+																																																																																									"weather": "dust",
+																																																																																									"checkpoint_title": "Civic Archive relay",
+																																																																																									"reward_label": "Civic Archive cleared",
+																																																																																									"danger": 2,
+																																																																																									"guide_location": [
+																																																																																										0.0,
+																																																																																										0.0,
+																																																																																										20.0
+																																																																																										],
+																																																																																										"items_locations": [
+																																																																																											[
+																																																																																												-7.0,
+																																																																																												0.0,
+																																																																																												12.0
+																																																																																												],
+																																																																																												[
+																																																																																													7.0,CHAPTERS0.0,
+																																																																																													4.0
+																																																																																													],
+																																																																																													[
+																																																																																														-7.0,CHAPTERS0.0,
+																																																																																														-5.0
+																																																																																														],
+																																																																																														[
+																																																																																															7.0,
+																																																																																															0.0,
+																																																																																															-14.0
+																																																																																															]
+																																																																																															],
+																																																																																															"enemy_locations": [
+																																																																																																[
+																																																																																																	5.0,
+																																																																																																	0.0,
+																																																																																																	10.0
+																																																																																																	],
+																																																																																																	[
+																																																																																																		-5.0,
+																																																																																																		0.0,
+																																																																																																		2.0
+																																																																																																		],
+																																																																																																		[
+																																																																																																			5.0
+																																																																																																			0.0,
+																																																																																																			-7.0
+																																																																																																			]
+																																																																																																			]
+																																																																																																			},
+																																																																																																			{
+																																																																																																				"title": "Above the Storm",
+																																																																																																				"zone": "Spire Rooftops",
+																																																																																																				"style": "roof",
+																																																																																																				"guide": "Ivo Strand",
+																																																																																																				"intro": "The Directorate is broadcasting false emergency messages. Gather the relay keys and disable its flying patrol.",
+																																																																																																				"outro": "The broadcast goes quiet. Across the skyline, dozens of hidden transmitters switch on.",
+																																																																																																				"item": "Relay key",
+																																																																																																				"items": 3,
+																																																																																																				"foes": 4,
+																																																																																																				"boss": false,
+																																																																																																				"color": "#788ecb",
+																																																																																																				"ability": 2,
+																																																																																																				"summary": "Disable the false broadcasts",
+																																																																																																				"discovery": "The skyline is a network of secret transmitters",
+																																																																																																				"resolution": "The relays can feed the city's emergency network",
+																																																																																																				"briefing_lines": [
+																																																																																																					{
+																																																																																																						"speaker": "Ivo Strand",
+																																																																																																						"text": "The antenna lights are cycling out of sequence.",
+																																																																																																						"tone": "urgent"
+																																																																																																						},
+																																																																																																						{
+																																																																																																							"speaker": "Ivo Strand",
+																																																																																																							"text": "Recover the keys before disabling the patrol.",
+																																																																																																							"tone": "practical"
+																																																																																																							},
+																																																																																																							{
+																																																																																																								"speaker": "Ivo Strand",
+																																																																																																								"text": "We must return emergency broadcasts to the public.",
+																																																																																																								"tone": "hopeful"
+																																																																																																								}
+																																																																																																								],
+																																																																																																								"collectible_clues": [
+																																																																																																									{
+																																																																																																										"title": "Relay cabinet",
+																																																																																																										"text": "Disable the false broadcasts",
+																																																																																																										"index": 0
+																																																																																																										},
+																																																																																																										{
+																																																																																																											"title": "Weather meter",
+																																																																																																											"text": "The skyline is a network of secret transmitters",
+																																																																																																											"index": 1
+																																																																																																											},
+																																																																																																											{
+																																																																																																												"title": "Dish array",
+																																																																																																												"text": "The relays can feed the city's emergency network",
+																																																																																																												"index": 2
+																																																																																																												},
+																																																																																																												{
+																																																																																																													"title": "Service ladder",
+																																																																																																													"text": "Disable the false broadcasts",
+																																																																																																													"index": 3
+																																																																																																													},
+																																																																																																													{
+																																																																																																														"ti
