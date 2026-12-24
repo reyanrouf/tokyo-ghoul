@@ -12,11 +12,40 @@ height = 1.7
 radius = 0.07
 height = 1.3
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_1b114"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0qees"]
 radius = 0.065
 height = 1.45
 
-[sub_resource type="BoxMesh" id="BoxMesh_1b114"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ucweq"]
+radius = 0.065
+height = 1.45
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_08t41"]
+radius = 0.065
+height = 1.45
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1ie0h"]
+radius = 0.065
+height = 1.45
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_42nxq"]
+radius = 0.065
+height = 1.55
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5u6hq"]
+radius = 0.065
+height = 1.55
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_d4qa6"]
+radius = 0.065
+height = 1.55
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ss7kx"]
+radius = 0.065
+height = 1.55
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0qees"]
+size = Vector3(1.4, 1.2, 1.6)
 
 [node name="Player" type="CharacterBody3D" unique_id=1082568507]
 
@@ -54,27 +83,64 @@ visible = false
 transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
 
 [node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_08/Tendril_L1" unique_id=337168431]
-mesh = SubResource("CapsuleMesh_1b114")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("CapsuleMesh_0qees")
 
 [node name="Tendril_R1" type="Node3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=1412230081]
 transform = Transform3D(0.9264134, 0.2874142, -0.24321035, -0.19537309, 0.9191581, 0.34202012, 0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
 
 [node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=1619820802]
-transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.3499999, 1.2, 0.25)
-mesh = SubResource("BoxMesh_1b114")
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.35, 0.72, 0.25)
+mesh = SubResource("CapsuleMesh_ucweq")
 
 [node name="Tendril_L2" type="Node3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=98578104]
 transform = Transform3D(0.8392328, 0.1328983, -0.5272821, -0.4851479, 0.620961, -0.6156615, 0.2456012, 0.7724931, 0.5856061, -0.45, 1.48, 0.22)
 
-[node name="Mesh2" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=1603001545]
-transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.3499999, 1.2, 0.25)
-mesh = SubResource("BoxMesh_1b114")
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_08/Tendril_L2" unique_id=1603001545]
+transform = Transform3D(0.6036448, -0.753284, 0.26110545, -0.0041891485, 0.3245048, 0.9458747, -0.79724234, -0.57206625, 0.19273001, 1.0474664, -0.3424368, 0.063645184)
+mesh = SubResource("CapsuleMesh_08t41")
 
 [node name="Tendril_R2" type="Node3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=1945709188]
 
 [node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_08/Tendril_R2" unique_id=1953890092]
-transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.3499999, 1.2, 0.25)
-mesh = SubResource("BoxMesh_1b114")
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.35, 0.72, 0.25)
+mesh = SubResource("CapsuleMesh_1ie0h")
 
 [node name="Stage_10" type="Node3D" parent="VisualPivot/KaguneRig" unique_id=1118748097]
 visible = false
+
+[node name="Cluster_L1" type="Node3D" parent="VisualPivot/KaguneRig" unique_id=1678933440]
+transform = Transform3D(0.9264134, 0.2874142, -0.24321035, -0.19537309, 0.9191581, 0.34202012, 0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Cluster_L1" unique_id=839719542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+mesh = SubResource("CapsuleMesh_42nxq")
+
+[node name="Cluster_R1" type="Node3D" parent="VisualPivot/KaguneRig" unique_id=169059081]
+transform = Transform3D(0.9264134, 0.2874142, -0.24321035, -0.19537309, 0.9191581, 0.34202012, 0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Cluster_R1" unique_id=1863008402]
+transform = Transform3D(1, 0, -5.9604645e-08, 4.4703484e-08, 1, -2.9802322e-08, 5.9604645e-08, -4.4703484e-08, 1, 0, 0.78, 0)
+mesh = SubResource("CapsuleMesh_5u6hq")
+
+[node name="Cluster_L2" type="Node3D" parent="VisualPivot/KaguneRig/Cluster_R1" unique_id=2143681956]
+transform = Transform3D(1, 2.2351742e-08, -2.9802322e-08, 2.2351742e-08, 0.99999994, -1.4901161e-08, 0, -2.9802322e-08, 1, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Cluster_R1/Cluster_L2" unique_id=834603456]
+transform = Transform3D(1, 0, 0, 2.2351742e-08, 1.0000001, 0, 8.940697e-08, -2.9802322e-08, 1, 0, 0.78, 0)
+mesh = SubResource("CapsuleMesh_d4qa6")
+
+[node name="Cluster_R2" type="Node3D" parent="VisualPivot/KaguneRig/Cluster_R1/Cluster_L2" unique_id=307017372]
+transform = Transform3D(1, -7.450581e-09, 0, 0, 1.0000001, 1.4901161e-08, 2.9802322e-08, -1.4901161e-08, 1, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Cluster_R1/Cluster_L2/Cluster_R2" unique_id=273680788]
+transform = Transform3D(1, 1.4901161e-08, 0, 1.4901161e-08, 1, -1.4901161e-08, 2.9802322e-08, -2.9802322e-08, 1.0000001, 0, 0.78, 0)
+mesh = SubResource("CapsuleMesh_ss7kx")
+
+[node name="AttackHitbox" type="Area3D" parent="VisualPivot" unique_id=292229123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualPivot/AttackHitbox" unique_id=1996265796]
+shape = SubResource("BoxShape3D_0qees")
+
+[node name="HitOrigin" type="Marker3D" parent="VisualPivot/AttackHitbox" unique_id=1565199319]
