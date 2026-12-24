@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://cx7676los5sya"]
+
+[ext_resource type="PackedScene" uid="uid://ct3181cosurix" path="res://scenes/arenas/base_arena.tscn" id="1_1b114"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1b114"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0v3fd"]
+radius = 0.4
+height = 1.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tl341"]
+radius = 0.07
+height = 1.3
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1b114"]
+radius = 0.065
+height = 1.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_1b114"]
+
+[node name="BaseArena" unique_id=837467824 instance=ExtResource("1_1b114")]
+
+[node name="Props" type="Node3D" parent="." index="10" unique_id=1911124240]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Props" index="0" unique_id=1217826833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.75, -5)
+use_collision = true
+size = Vector3(1.5, 1.5, 1.5)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Props" index="1" unique_id=579325895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0.75, 4.5)
+use_collision = true
+size = Vector3(1.5, 1.5, 1.5)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Props" index="2" unique_id=1996690952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.25, 6.5)
+use_collision = true
+radius = 0.25
+height = 4.5
+
+[node name="Player" type="CharacterBody3D" parent="Props/CSGCylinder3D" index="0" unique_id=437309668]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/CSGCylinder3D/Player" index="0" unique_id=592662927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.9)
+shape = SubResource("CapsuleShape3D_1b114")
+
+[node name="VisualPivot" type="Node3D" parent="Props/CSGCylinder3D/Player" index="1" unique_id=653945516]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Props/CSGCylinder3D/Player/VisualPivot" index="0" unique_id=1544488064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_0v3fd")
+
+[node name="KaguneRig" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot" index="1" unique_id=1678138501]
+
+[node name="Stage_05" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig" index="0" unique_id=1342665944]
+visible = false
+
+[node name="Tendril_L" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_05" index="0" unique_id=1879612433]
+transform = Transform3D(0.8702626, -0.38282907, 0.3099755, 0.23456971, 0.87542605, 0.42261827, -0.43315122, -0.295078, 0.8516507, -0.35, 1.25, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_05/Tendril_L" index="0" unique_id=2009685719]
+mesh = SubResource("CapsuleMesh_tl341")
+
+[node name="Tendril_R" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_05" index="1" unique_id=567114076]
+transform = Transform3D(0.8702626, 0.38282904, -0.3099755, -0.23456971, 0.875426, 0.42261827, 0.43315122, -0.29507798, 0.8516507, 0.35, 1.25, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_05/Tendril_R" index="0" unique_id=858909724]
+mesh = SubResource("CapsuleMesh_tl341")
+
+[node name="Stage_08" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig" index="1" unique_id=1455397922]
+visible = false
+
+[node name="Tendril_L1" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_08" index="0" unique_id=483306989]
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_08/Tendril_L1" index="0" unique_id=2023198997]
+mesh = SubResource("CapsuleMesh_1b114")
+
+[node name="Tendril_R1" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_08" index="1" unique_id=1132026372]
+transform = Transform3D(0.9264134, 0.2874142, -0.24321035, -0.19537309, 0.9191581, 0.34202012, 0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_08" index="2" unique_id=281518681]
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.3499999, 1.2, 0.25)
+mesh = SubResource("BoxMesh_1b114")
+
+[node name="Tendril_L2" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_08" index="3" unique_id=1213827034]
+transform = Transform3D(0.8392328, 0.1328983, -0.5272821, -0.4851479, 0.620961, -0.6156615, 0.2456012, 0.7724931, 0.5856061, -0.45, 1.48, 0.22)
+
+[node name="Mesh2" type="MeshInstance3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_08" index="4" unique_id=2022433632]
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.3499999, 1.2, 0.25)
+mesh = SubResource("BoxMesh_1b114")
+
+[node name="Tendril_R2" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_08" index="5" unique_id=1736595211]
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig/Stage_08/Tendril_R2" index="0" unique_id=455581619]
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.3499999, 1.2, 0.25)
+mesh = SubResource("BoxMesh_1b114")
+
+[node name="Stage_10" type="Node3D" parent="Props/CSGCylinder3D/Player/VisualPivot/KaguneRig" index="2" unique_id=1451261785]
+visible = false

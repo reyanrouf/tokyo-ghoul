@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cwhapk1ma38up"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1b114"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0v3fd"]
+radius = 0.4
+height = 1.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tl341"]
+radius = 0.07
+height = 1.3
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1b114"]
+radius = 0.065
+height = 1.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_1b114"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1082568507]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1721851045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.9)
+shape = SubResource("CapsuleShape3D_1b114")
+
+[node name="VisualPivot" type="Node3D" parent="." unique_id=1740971575]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualPivot" unique_id=649560233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_0v3fd")
+
+[node name="KaguneRig" type="Node3D" parent="VisualPivot" unique_id=1245396399]
+
+[node name="Stage_05" type="Node3D" parent="VisualPivot/KaguneRig" unique_id=967143041]
+visible = false
+
+[node name="Tendril_L" type="Node3D" parent="VisualPivot/KaguneRig/Stage_05" unique_id=191636866]
+transform = Transform3D(0.8702626, -0.38282907, 0.3099755, 0.23456971, 0.87542605, 0.42261827, -0.43315122, -0.295078, 0.8516507, -0.35, 1.25, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_05/Tendril_L" unique_id=1657015865]
+mesh = SubResource("CapsuleMesh_tl341")
+
+[node name="Tendril_R" type="Node3D" parent="VisualPivot/KaguneRig/Stage_05" unique_id=1558849436]
+transform = Transform3D(0.8702626, 0.38282904, -0.3099755, -0.23456971, 0.875426, 0.42261827, 0.43315122, -0.29507798, 0.8516507, 0.35, 1.25, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_05/Tendril_R" unique_id=568374701]
+mesh = SubResource("CapsuleMesh_tl341")
+
+[node name="Stage_08" type="Node3D" parent="VisualPivot/KaguneRig" unique_id=426217482]
+visible = false
+
+[node name="Tendril_L1" type="Node3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=220112666]
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_08/Tendril_L1" unique_id=337168431]
+mesh = SubResource("CapsuleMesh_1b114")
+
+[node name="Tendril_R1" type="Node3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=1412230081]
+transform = Transform3D(0.9264134, 0.2874142, -0.24321035, -0.19537309, 0.9191581, 0.34202012, 0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=1619820802]
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.3499999, 1.2, 0.25)
+mesh = SubResource("BoxMesh_1b114")
+
+[node name="Tendril_L2" type="Node3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=98578104]
+transform = Transform3D(0.8392328, 0.1328983, -0.5272821, -0.4851479, 0.620961, -0.6156615, 0.2456012, 0.7724931, 0.5856061, -0.45, 1.48, 0.22)
+
+[node name="Mesh2" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=1603001545]
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.3499999, 1.2, 0.25)
+mesh = SubResource("BoxMesh_1b114")
+
+[node name="Tendril_R2" type="Node3D" parent="VisualPivot/KaguneRig/Stage_08" unique_id=1945709188]
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_08/Tendril_R2" unique_id=1953890092]
+transform = Transform3D(0.9264134, -0.2874142, 0.24321035, 0.19537309, 0.9191581, 0.34202012, -0.32185018, -0.26933527, 0.90767336, 0.3499999, 1.2, 0.25)
+mesh = SubResource("BoxMesh_1b114")
+
+[node name="Stage_10" type="Node3D" parent="VisualPivot/KaguneRig" unique_id=1118748097]
+visible = false
