@@ -1359,5 +1359,5 @@ const ENEMY_PROFILES = [
 																																																																	"armor_color": "#354650",
 																																																																	"attack_arc": 1.0
 																																																																	}
-																																																																	]
-																																																																	]
+																																																																]
+																																																															]
