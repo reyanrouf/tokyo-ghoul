@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c88ct47bso0s0"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_k12gj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d7j71"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_67neu"]
+radius = 2.0
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1080070714]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1921812185]
+mesh = SubResource("CapsuleMesh_k12gj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=746841502]
+shape = SubResource("CapsuleShape3D_d7j71")
+
+[node name="AttackRange" type="Area3D" parent="." unique_id=1134200980]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackRange" unique_id=1765996821]
+shape = SubResource("SphereShape3D_67neu")
