@@ -52,4 +52,9 @@ func _ready() -> void:
 											var target_pos := global_position - directionvisual_pivot.look_at(target_pos, Vector3.UP)
 											else:
 												velocity.x = move_toward(velocity.x, 0.0, move_speed * delta * 8.0)
-												velocity.
+												velocity.z = move_toward(velocity.z, 0.0, move_speed * delta * 8.0)
+												
+												if Input.is_action_just_pressed("kagune_toggle"):
+													cycle_kagune_stage()
+													
+													if Input.is_action_
