@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c88ct47bso0s0"]
 
+[ext_resource type="Script" uid="uid://c0w0mw4xbldlr" path="res://scripts/enemy.gd" id="1_d7j71"]
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_k12gj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d7j71"]
@@ -7,7 +9,8 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_67neu"]
 radius = 2.0
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1080070714]
+[node name="Enemy" type="CharacterBody3D" unique_id=1080070714]
+script = ExtResource("1_d7j71")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1921812185]
 mesh = SubResource("CapsuleMesh_k12gj")

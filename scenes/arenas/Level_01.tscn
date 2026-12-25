@@ -3,27 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ct3181cosurix" path="res://scenes/arenas/base_arena.tscn" id="1_1b114"]
 [ext_resource type="PackedScene" uid="uid://cwhapk1ma38up" path="res://scenes/entities/player.tscn" id="2_0v3fd"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_0v3fd"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tl341"]
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_igyjh"]
-radius = 2.0
-
 [node name="BaseArena" unique_id=837467824 instance=ExtResource("1_1b114")]
 
 [node name="Player" parent="." index="9" unique_id=1082568507 instance=ExtResource("2_0v3fd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.599949, 6)
-
-[node name="Enemy" type="CharacterBody3D" parent="Player" index="3" unique_id=1256412146]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/Enemy" index="0" unique_id=1826540216]
-mesh = SubResource("CapsuleMesh_0v3fd")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/Enemy" index="1" unique_id=722423907]
-shape = SubResource("CapsuleShape3D_tl341")
-
-[node name="AttackRange" type="Area3D" parent="Player/Enemy" index="2" unique_id=1157067950]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/Enemy/AttackRange" index="0" unique_id=1461698399]
-shape = SubResource("SphereShape3D_igyjh")
