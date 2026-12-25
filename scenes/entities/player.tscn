@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cwhapk1ma38up"]
 
+[ext_resource type="Script" uid="uid://dxtrgwsse6flv" path="res://scripts/player.gd" id="1_ucweq"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1b114"]
 radius = 0.45
 height = 1.8
@@ -48,6 +50,13 @@ height = 1.55
 size = Vector3(1.4, 1.2, 1.6)
 
 [node name="Player" type="CharacterBody3D" unique_id=1082568507]
+script = ExtResource("1_ucweq")
+max_hp = null
+move_speed = null
+jump_velocity = null
+attack_damage = null
+attack_duration = null
+attack_cooldown = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1721851045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.9)
