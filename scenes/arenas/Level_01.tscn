@@ -5,7 +5,7 @@
 
 [node name="BaseArena" unique_id=837467824 instance=ExtResource("1_1b114")]
 
-[node name="Props" type="Node3D" parent="." index="10" unique_id=1911124240]
+[node name="Props" type="Node3D" parent="." index="9" unique_id=1911124240]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Props" index="0" unique_id=1217826833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.75, -5)
@@ -23,5 +23,5 @@ use_collision = true
 radius = 0.25
 height = 4.5
 
-[node name="Player" parent="." index="11" unique_id=1082568507 instance=ExtResource("2_0v3fd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 6)
+[node name="Player" parent="." index="10" unique_id=1082568507 instance=ExtResource("2_0v3fd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.599949, 6)

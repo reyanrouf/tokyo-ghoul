@@ -147,3 +147,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.2)
 shape = SubResource("BoxShape3D_0qees")
 
 [node name="HitOrigin" type="Marker3D" parent="VisualPivot/AttackHitbox" unique_id=1565199319]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1079401384]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 4, 7)
+current = true
