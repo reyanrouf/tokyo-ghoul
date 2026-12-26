@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://c88ct47bso0s0"]
 
 [ext_resource type="Script" uid="uid://c0w0mw4xbldlr" path="res://scripts/enemy.gd" id="1_d7j71"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_k12gj"]
+[ext_resource type="PackedScene" uid="uid://me7d05fmsd3f" path="res://Assets/o.u.r.s_enemy_1.glb" id="2_67neu"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d7j71"]
 
@@ -12,9 +11,6 @@ radius = 2.0
 [node name="Enemy" type="CharacterBody3D" unique_id=1080070714]
 script = ExtResource("1_d7j71")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1921812185]
-mesh = SubResource("CapsuleMesh_k12gj")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=746841502]
 shape = SubResource("CapsuleShape3D_d7j71")
 
@@ -22,3 +18,6 @@ shape = SubResource("CapsuleShape3D_d7j71")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackRange" unique_id=1765996821]
 shape = SubResource("SphereShape3D_67neu")
+
+[node name="Sketchfab_Scene" parent="." unique_id=533138856 instance=ExtResource("2_67neu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023429513, -0.57589924, 0.16777158)

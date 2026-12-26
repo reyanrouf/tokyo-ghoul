@@ -3,6 +3,7 @@ signal hp_changed(current_hp: int, max_hp: int)
 signal died
 
 @export var max_hp: int = 100
+@export var current_level: int = 1
 @export var move_speed: float = 6.5
 @export var jump_velocity: float = 6.0
 @export var attack_damage: int = 20
@@ -62,11 +63,24 @@ func _physics_process(delta: float) -> void:
 														
 	move_and_slide()
 func cycle_kagune_stage() -> void:
-	match _kagune_stage:
-		0: _kagune_stage = 5
-		5: _kagune_stage = 8
-		8: _kagune_stage = 10
-		_: _kagune_stage = 0
+	var unlocked_stage := 0
+	if current_level >= 10:
+		unlocked_stage = 10
+	elif current_level >= 8:
+		unlocked_stage = 8
+	elif current_level >= 5:
+		unlocked_stage = 5
+
+	if unlocked_stage == 0:
+		print("Kagune unlocks at Level 5!")
+		return
+
+	# Toggle your unlocked Kagune on or off
+	if _kagune_stage == 0:
+		_kagune_stage = unlocked_stage
+	else:
+		_kagune_stage = 0
+
 	_apply_kagune_visibility()
 		
 func _apply_kagune_visibility() -> void:
