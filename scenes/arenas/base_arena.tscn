@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ct3181cosurix"]
 
 [ext_resource type="PackedScene" uid="uid://dqvrsgx8ysf7v" path="res://Assets/block_rock.glb" id="1_g4ns5"]
+[ext_resource type="PackedScene" uid="uid://dtiodf02us0gk" path="res://Assets/building_block_building.glb" id="2_d58km"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wkl5o"]
 size = Vector3(40, 1, 40)
@@ -106,3 +107,6 @@ shadow_enabled = true
 environment = SubResource("Environment_g4ns5")
 
 [node name="GameManager" type="Node" parent="." unique_id=2113994985]
+
+[node name="Sketchfab_Scene" parent="." unique_id=659595511 instance=ExtResource("2_d58km")]
+transform = Transform3D(-5.855267, 0, 0, 0, 37.23387, 0, 0, 0, 30.02322, 7.047145, 7.771561e-18, 16.043093)

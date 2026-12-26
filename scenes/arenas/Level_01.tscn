@@ -1,8 +1,13 @@
-[gd_scene format=3 uid="uid://cx7676los5sya"]
+[gd_scene format=3 uid="uid://cd03dtssagocb"]
 
 [ext_resource type="PackedScene" uid="uid://ct3181cosurix" path="res://scenes/arenas/base_arena.tscn" id="1_1b114"]
 [ext_resource type="PackedScene" uid="uid://cwhapk1ma38up" path="res://scenes/entities/player.tscn" id="2_0v3fd"]
 [ext_resource type="PackedScene" uid="uid://c88ct47bso0s0" path="res://scenes/entities/enemy.tscn" id="3_tl341"]
+[ext_resource type="PackedScene" uid="uid://bsmmh6a2f6auu" path="res://Assets/portal_frame.glb" id="4_igyjh"]
+[ext_resource type="Script" uid="uid://dy42dr2cl1gvh" path="res://scripts/portal.gd" id="4_uru1a"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uru1a"]
+radius = 1.5
 
 [node name="BaseArena" unique_id=837467824 instance=ExtResource("1_1b114")]
 
@@ -27,3 +32,13 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 64
+
+[node name="Portal" type="Area3D" parent="." index="14" unique_id=610753065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.904628, 7.710621, 13.83959)
+script = ExtResource("4_uru1a")
+
+[node name="Sketchfab_Scene2" parent="Portal" index="0" unique_id=1271730818 instance=ExtResource("4_igyjh")]
+transform = Transform3D(0.020586306, 0, 0, 0, 0.026187131, 0, 0, 0, 0.077335924, -4.0358534, -4.4796057, -22.669582)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Portal" index="1" unique_id=2106213229]
+shape = SubResource("CylinderShape3D_uru1a")

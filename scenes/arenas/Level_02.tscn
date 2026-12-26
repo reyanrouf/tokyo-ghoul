@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cx7676los5sya"]
+
+[ext_resource type="PackedScene" uid="uid://ct3181cosurix" path="res://scenes/arenas/base_arena.tscn" id="1_13jva"]
+[ext_resource type="PackedScene" uid="uid://cwhapk1ma38up" path="res://scenes/entities/player.tscn" id="2_n58wk"]
+[ext_resource type="PackedScene" uid="uid://c88ct47bso0s0" path="res://scenes/entities/enemy.tscn" id="3_fw2l3"]
+
+[node name="BaseArena" unique_id=837467824 instance=ExtResource("1_13jva")]
+
+[node name="Player" parent="." index="9" unique_id=1082568507 instance=ExtResource("2_n58wk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2932434, 6)
+
+[node name="Enemy" parent="." index="10" unique_id=1080070714 instance=ExtResource("3_fw2l3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8287306, -4.0904455)
+move_speed = 4.5
+damage_per_hit = 15
+hits_to_die = 12
+attack_cooldown = 0.8
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." index="12" unique_id=1583135172]
+
+[node name="StatusLabel" type="Label" parent="CanvasLayer" index="0" unique_id=881586266]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
