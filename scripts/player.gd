@@ -79,15 +79,22 @@ func _apply_kagune_visibility() -> void:
 						
 func try_attack() -> void:
 	if _is_attacking or _cooldown_timer > 0.0:
-		return
+			return
 	_is_attacking = true
 	_cooldown_timer = attack_cooldown
 	_hit_targets.clear()
+	print("Player attacked!")
 		
 	if attack_hitbox:
-			attack_hitbox.monitoring = true
+		attack_hitbox.monitoring = true
+		await get_tree().physics_frame
+		for body in attack_hitbox.get_overlapping_bodies():
+			_damage_target(body)
+		for area in attack_hitbox.get_overlapping_areas():
+			_on_hitbox_area_entered(area)
+
 	await get_tree().create_timer(attack_duration).timeout
-			
+
 	if attack_hitbox:
 		attack_hitbox.monitoring = false
 	_is_attacking = false
