@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://digk0v4pi10m1"]
+
+[ext_resource type="Script" uid="uid://c0w0mw4xbldlr" path="res://scripts/enemy.gd" id="1_l15j4"]
+[ext_resource type="PackedScene" uid="uid://btfe5oqscy57p" path="res://Assets/ghoul_scanned_model.glb" id="2_l15j4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d7j71"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_67neu"]
+radius = 2.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1080070714]
+script = ExtResource("1_l15j4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=746841502]
+shape = SubResource("CapsuleShape3D_d7j71")
+
+[node name="AttackRange" type="Area3D" parent="." unique_id=1134200980]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackRange" unique_id=1765996821]
+transform = Transform3D(1.059602, 0, 0, 0, 1.059602, 0, 0, 0, 1.059602, 0, 0.03127241, 0)
+shape = SubResource("SphereShape3D_67neu")
+
+[node name="Sketchfab_Scene" parent="." unique_id=639038985 instance=ExtResource("2_l15j4")]
+transform = Transform3D(0.039857395, 0, 0, 0, 0.039857395, 0, 0, 0, 0.039857395, 0, -0.59186876, 0.05695367)

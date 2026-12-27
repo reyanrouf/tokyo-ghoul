@@ -10,6 +10,7 @@
 
 [node name="Player" parent="." index="9" unique_id=1082568507 instance=ExtResource("2_n58wk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2932434, 6)
+current_level = 2
 
 [node name="GameManager" parent="." index="10" unique_id=2113994985]
 script = ExtResource("3_n58wk")

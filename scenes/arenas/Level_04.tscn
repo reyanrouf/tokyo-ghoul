@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://brsebmv7q4tsm"]
+
+[ext_resource type="PackedScene" uid="uid://ct3181cosurix" path="res://scenes/arenas/base_arena.tscn" id="1_gxyi6"]
+[ext_resource type="PackedScene" uid="uid://cwhapk1ma38up" path="res://scenes/entities/player.tscn" id="2_06sjq"]
+[ext_resource type="Script" uid="uid://d2knwth725c24" path="res://scripts/game_manager.gd" id="3_3u5ga"]
+[ext_resource type="PackedScene" uid="uid://0y1pkb4h3282" path="res://scenes/arenas/portal.tscn" id="4_bihld"]
+[ext_resource type="PackedScene" uid="uid://cnbulkn03hrwv" path="res://scenes/entities/enemy_4.tscn" id="5_gxyi6"]
+
+[node name="BaseArena" unique_id=837467824 instance=ExtResource("1_gxyi6")]
+
+[node name="Player" parent="." index="9" unique_id=1082568507 instance=ExtResource("2_06sjq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2932434, 6)
+current_level = 4
+
+[node name="GameManager" parent="." index="10" unique_id=2113994985]
+script = ExtResource("3_3u5ga")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." index="11" unique_id=1583135172]
+
+[node name="StatusLabel" type="Label" parent="CanvasLayer" index="0" unique_id=881586266]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+
+[node name="Portal" parent="." index="13" unique_id=1780533909 instance=ExtResource("4_bihld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.234571, 7.3008804, 0)
+next_level_path = "uid://cybaetfxtttk"
+
+[node name="Enemy" parent="." index="14" unique_id=1080070714 instance=ExtResource("5_gxyi6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.084869, -7.298897)

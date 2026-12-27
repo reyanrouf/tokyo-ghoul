@@ -27,6 +27,10 @@ func _physics_process(delta: float) -> void:
 		_attack_timer -= delta
 
 	if player:
+		var look_target := Vector3(player.global_position.x, global_position.y, player.global_position.z)
+		if global_position.distance_squared_to(look_target) > 0.001:
+			look_at(look_target, Vector3.UP)
+
 		if player_in_range:
 			# Stop moving and hit the player when cooldown is ready
 			velocity.x = 0.0
@@ -35,27 +39,23 @@ func _physics_process(delta: float) -> void:
 				_attack_player()
 		else:
 			# Chase the player
-			var direction := (player.global_position - global_position)
-			direction.y = 0.0
-			direction = direction.normalized()
+			var direction := (look_target - global_position).normalized()
 			velocity.x = direction.x * move_speed
 			velocity.z = direction.z * move_speed
 
 	move_and_slide()
-								
 func _attack_player() -> void:
 	_attack_timer = attack_cooldown
 	if player and player.has_method("take_damage"):
 		player.take_damage(damage_per_hit)
 		print("Enemy hit player! Player HP: ", player.hp)
-										
+
 func take_damage(_amount: int) -> void:
 	hits_to_die -= 1
 	print("Enemy hit! Hits left: ", hits_to_die)
 	if hits_to_die <= 0:
 		enemy_died.emit()
 		queue_free()
-												
 func _on_attack_range_body_entered(body: Node3D) -> void:
 	if body == player:
 		player_in_range = true

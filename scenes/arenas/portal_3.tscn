@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bb17j6u2ovkre"]
+
+[ext_resource type="Script" uid="uid://dy42dr2cl1gvh" path="res://scripts/portal.gd" id="1_eja4o"]
+[ext_resource type="PackedScene" uid="uid://cfou37k6pubrh" path="res://Assets/wooden_fantasy_portal_-_low_poly_cartoon_style.glb" id="2_eja4o"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uru1a"]
+height = 11.73291
+radius = 5.1816406
+
+[node name="Portal" type="Area3D" unique_id=1780533909]
+script = ExtResource("1_eja4o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=532477374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2829165, -1.8408217, -4.3961134)
+shape = SubResource("CylinderShape3D_uru1a")
+
+[node name="Sketchfab_Scene" parent="." unique_id=759179724 instance=ExtResource("2_eja4o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9409537, -1.6824975, -4.658081)

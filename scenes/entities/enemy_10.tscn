@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cjbrrbotkqobc"]
+
+[ext_resource type="Script" uid="uid://c0w0mw4xbldlr" path="res://scripts/enemy.gd" id="1_ngh8l"]
+[ext_resource type="PackedScene" uid="uid://ctm2w6e1giswn" path="res://Assets/tokyo_ghoul_-_kaneki_ken.glb" id="2_ngh8l"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d7j71"]
+radius = 0.99658203
+height = 2.2070313
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_67neu"]
+radius = 1.9917462
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1080070714]
+script = ExtResource("1_ngh8l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=746841502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.103515625, 0)
+shape = SubResource("CapsuleShape3D_d7j71")
+
+[node name="AttackRange" type="Area3D" parent="." unique_id=1134200980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07990122, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackRange" unique_id=1765996821]
+transform = Transform3D(1.059602, 0, 0, 0, 1.059602, 0, 0, 0, 1.059602, 0, 0.03127241, 0)
+shape = SubResource("SphereShape3D_67neu")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1722387881 instance=ExtResource("2_ngh8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.91618896, 0.026136398)
