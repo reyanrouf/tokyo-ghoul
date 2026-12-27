@@ -16,7 +16,7 @@ func _ready() -> void:
 func activate() -> void:
 	_is_active = true
 	visible = true
-	monitoring = true
+	set_deferred("monitoring", true)
 		
 func _process(delta: float) -> void:
 	if not _is_active or not _player_inside:
