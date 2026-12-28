@@ -25,10 +25,14 @@ var _hit_targets: Array = []
 @onready var stage_05: Node3D = get_node_or_null("VisualPivot/KaguneRig/Stage_05")
 @onready var stage_08: Node3D = get_node_or_null("VisualPivot/KaguneRig/Stage_08")
 @onready var stage_10: Node3D = get_node_or_null("VisualPivot/KaguneRig/Stage_10")
+@onready var health_bar: ProgressBar = get_node_or_null("HUD/HealthBar")
 
 func _ready() -> void:
 	add_to_group("player")
 	hp = max_hp
+	if health_bar:
+		health_bar.max_value = max_hp
+		health_bar.value = hp
 	_apply_kagune_visibility()
 	
 	if camera:
@@ -163,7 +167,9 @@ func _damage_target(target: Node) -> void:
 				target.take_damage(dmg)
 					
 func take_damage(amount: int) -> void:
-		hp = max(hp - amount, 0)
-		hp_changed.emit(hp, max_hp)
-		if hp <= 0:
-				died.emit()
+	hp = max(hp - amount, 0)
+	if health_bar:
+		health_bar.value = hp
+	hp_changed.emit(hp, max_hp)
+	if hp <= 0:
+		died.emit()

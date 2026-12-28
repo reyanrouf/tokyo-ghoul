@@ -5,12 +5,12 @@
 [ext_resource type="Script" uid="uid://d2knwth725c24" path="res://scripts/game_manager.gd" id="3_87jxo"]
 [ext_resource type="PackedScene" uid="uid://bb17j6u2ovkre" path="res://scenes/arenas/portal_3.tscn" id="5_isdfo"]
 [ext_resource type="PackedScene" uid="uid://digk0v4pi10m1" path="res://scenes/entities/enemy_9.tscn" id="5_ql4pe"]
+[ext_resource type="PackedScene" uid="uid://s8ud11njd2yp" path="res://Assets/floor_stones_tilleable.glb" id="6_gxtix"]
 
 [node name="BaseArena" unique_id=837467824 instance=ExtResource("1_ql4pe")]
 
 [node name="Player" parent="." index="9" unique_id=1082568507 instance=ExtResource("2_gxtix")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2932434, 6)
-current_level = 9
 
 [node name="GameManager" parent="." index="10" unique_id=2113994985]
 script = ExtResource("3_87jxo")
@@ -32,7 +32,10 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 64
 
 [node name="Portal" parent="." index="13" unique_id=1780533909 instance=ExtResource("5_isdfo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7398, 3.596674, -4.9254646)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7398, 2.682128, -4.9254646)
 
 [node name="Enemy" parent="." index="14" unique_id=1080070714 instance=ExtResource("5_ql4pe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.672945, -11.4519825)
+
+[node name="Sketchfab_Scene2" parent="." index="15" unique_id=2080759714 instance=ExtResource("6_gxtix")]
+transform = Transform3D(0.022662401, 0, 0, 0, 0.022662401, 0, 0, 0, 0.03270776, 0.12566304, 0, -2.5556927)

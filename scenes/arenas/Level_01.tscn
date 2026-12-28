@@ -35,7 +35,7 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 64
 
 [node name="Portal" parent="." index="14" unique_id=1780533909 instance=ExtResource("4_igyjh")]
-transform = Transform3D(1.064458, 0, 0, 0, 1.064458, 0, 0, 0, 1.064458, -9.325989, 6.2538548, 0)
+transform = Transform3D(0.4835721, 0, 0, 0, 0.4835721, 0, 0, 0, 0.4835721, -12.2213545, 2.7737565, -5.363821)
 
 [node name="Sketchfab_Scene2" parent="." index="15" unique_id=2029259499 instance=ExtResource("6_d5mqw")]
 transform = Transform3D(10.044809, 0, 0, 0, 10.044809, 0, 0, 0, 10.044809, 0.88383293, 0.02184558, 0.10856438)
