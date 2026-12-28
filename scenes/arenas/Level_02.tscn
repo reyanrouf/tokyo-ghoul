@@ -8,9 +8,11 @@
 
 [node name="BaseArena" unique_id=837467824 instance=ExtResource("1_13jva")]
 
+[node name="EnemySpawn" parent="." index="6" unique_id=257751589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.720188, 3.8777432, -0.9071932)
+
 [node name="Player" parent="." index="9" unique_id=1082568507 instance=ExtResource("2_n58wk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2932434, 6)
-current_level = 2
 
 [node name="GameManager" parent="." index="10" unique_id=2113994985]
 script = ExtResource("3_n58wk")
@@ -35,5 +37,5 @@ theme_override_font_sizes/font_size = 64
 transform = Transform3D(1, 0, 0, 0, -1, -1.509958e-07, 0, 1.509958e-07, -1, -0.76054525, 4.0241046, -8.3748665)
 
 [node name="Portal" parent="." index="14" unique_id=1780533909 instance=ExtResource("5_fw2l3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.234571, 7.3008804, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.234571, 6.612179, 0)
 next_level_path = "uid://bcf38wtp7nxl5"

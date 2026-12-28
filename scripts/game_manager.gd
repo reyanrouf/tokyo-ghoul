@@ -8,8 +8,8 @@ func _ready() -> void:
 	status_label.text = ""
 	if player:
 		player.died.connect(_on_player_died)
-		if enemy:
-			enemy.enemy_died.connect(_on_enemy_died)
+	if enemy:
+		enemy.enemy_died.connect(_on_enemy_died)
 			
 func _on_player_died() -> void:
 	status_label.text = "YOU DIED!"

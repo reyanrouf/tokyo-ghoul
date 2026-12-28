@@ -30,6 +30,10 @@ height = 1.45
 radius = 0.065
 height = 1.45
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ss7kx"]
+radius = 0.065
+height = 1.55
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_42nxq"]
 radius = 0.065
 height = 1.55
@@ -39,10 +43,6 @@ radius = 0.065
 height = 1.55
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_d4qa6"]
-radius = 0.065
-height = 1.55
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ss7kx"]
 radius = 0.065
 height = 1.55
 
@@ -112,33 +112,33 @@ mesh = SubResource("CapsuleMesh_1ie0h")
 [node name="Stage_10" type="Node3D" parent="VisualPivot/KaguneRig" unique_id=1118748097]
 visible = false
 
-[node name="Cluster_L1" type="Node3D" parent="VisualPivot/KaguneRig" unique_id=1678933440]
+[node name="Cluster_R2" type="Node3D" parent="VisualPivot/KaguneRig/Stage_10" unique_id=307017372]
+transform = Transform3D(0.9264134, 0.28741422, -0.24321038, -0.19537306, 0.91915816, 0.34202012, 0.3218502, -0.2693353, 0.90767336, 0.35, 1.2, 0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_10/Cluster_R2" unique_id=273680788]
+transform = Transform3D(1, 1.4901161e-08, 0, 1.4901161e-08, 1, -1.4901161e-08, 2.9802322e-08, -2.9802322e-08, 1.0000001, 0, 0.78, 0)
+mesh = SubResource("CapsuleMesh_ss7kx")
+
+[node name="Cluster_L1" type="Node3D" parent="VisualPivot/KaguneRig/Stage_10" unique_id=1678933440]
 transform = Transform3D(0.9264134, 0.2874142, -0.24321035, -0.19537309, 0.9191581, 0.34202012, 0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
 
-[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Cluster_L1" unique_id=839719542]
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_10/Cluster_L1" unique_id=839719542]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
 mesh = SubResource("CapsuleMesh_42nxq")
 
-[node name="Cluster_R1" type="Node3D" parent="VisualPivot/KaguneRig" unique_id=169059081]
+[node name="Cluster_R1" type="Node3D" parent="VisualPivot/KaguneRig/Stage_10" unique_id=169059081]
 transform = Transform3D(0.9264134, 0.2874142, -0.24321035, -0.19537309, 0.9191581, 0.34202012, 0.32185018, -0.26933527, 0.90767336, 0.35, 1.2, 0.25)
 
-[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Cluster_R1" unique_id=1863008402]
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_10/Cluster_R1" unique_id=1863008402]
 transform = Transform3D(1, 0, -5.9604645e-08, 4.4703484e-08, 1, -2.9802322e-08, 5.9604645e-08, -4.4703484e-08, 1, 0, 0.78, 0)
 mesh = SubResource("CapsuleMesh_5u6hq")
 
-[node name="Cluster_L2" type="Node3D" parent="VisualPivot/KaguneRig/Cluster_R1" unique_id=2143681956]
+[node name="Cluster_L2" type="Node3D" parent="VisualPivot/KaguneRig/Stage_10/Cluster_R1" unique_id=2143681956]
 transform = Transform3D(1, 2.2351742e-08, -2.9802322e-08, 2.2351742e-08, 0.99999994, -1.4901161e-08, 0, -2.9802322e-08, 1, 0, 0, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Cluster_R1/Cluster_L2" unique_id=834603456]
+[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Stage_10/Cluster_R1/Cluster_L2" unique_id=834603456]
 transform = Transform3D(1, 0, 0, 2.2351742e-08, 1.0000001, 0, 8.940697e-08, -2.9802322e-08, 1, 0, 0.78, 0)
 mesh = SubResource("CapsuleMesh_d4qa6")
-
-[node name="Cluster_R2" type="Node3D" parent="VisualPivot/KaguneRig/Cluster_R1/Cluster_L2" unique_id=307017372]
-transform = Transform3D(1, -7.450581e-09, 0, 0, 1.0000001, 1.4901161e-08, 2.9802322e-08, -1.4901161e-08, 1, 0, 0, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="VisualPivot/KaguneRig/Cluster_R1/Cluster_L2/Cluster_R2" unique_id=273680788]
-transform = Transform3D(1, 1.4901161e-08, 0, 1.4901161e-08, 1, -1.4901161e-08, 2.9802322e-08, -2.9802322e-08, 1.0000001, 0, 0.78, 0)
-mesh = SubResource("CapsuleMesh_ss7kx")
 
 [node name="AttackHitbox" type="Area3D" parent="VisualPivot" unique_id=292229123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.2)
@@ -148,6 +148,8 @@ shape = SubResource("BoxShape3D_0qees")
 
 [node name="HitOrigin" type="Marker3D" parent="VisualPivot/AttackHitbox" unique_id=1565199319]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1079401384]
-transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202015, 0, -0.34202015, 0.9396927, -0.21949553, 1.4272296, -0.1778462)
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1010277943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1079401384]
 current = true
