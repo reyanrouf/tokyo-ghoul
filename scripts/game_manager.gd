@@ -13,6 +13,7 @@ func _ready() -> void:
 			
 func _on_player_died() -> void:
 	status_label.text = "YOU DIED!"
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
 func _on_enemy_died() -> void:
 	status_label.text = "YOU WIN! GO TO THE PORTAL"

@@ -117,6 +117,7 @@ func cycle_kagune_stage() -> void:
 			_kagune_stage = 0
 																				
 	_apply_kagune_visibility()
+	print("Kagune stage is now: ", _kagune_stage)
 																				
 func _apply_kagune_visibility() -> void:
 	if stage_05:

@@ -33,6 +33,7 @@ theme_override_font_sizes/font_size = 64
 
 [node name="Portal" parent="." index="13" unique_id=1780533909 instance=ExtResource("5_isdfo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7398, 2.682128, -4.9254646)
+next_level_path = "uid://b87mns6x86r0o"
 
 [node name="Enemy" parent="." index="14" unique_id=1080070714 instance=ExtResource("5_ql4pe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.672945, -11.4519825)

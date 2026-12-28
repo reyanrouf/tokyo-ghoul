@@ -11,6 +11,7 @@
 
 [node name="Player" parent="." index="9" unique_id=1082568507 instance=ExtResource("2_jhj1h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2932434, 6)
+current_level = 5
 
 [node name="GameManager" parent="." index="10" unique_id=2113994985]
 script = ExtResource("3_7mxkq")
@@ -36,6 +37,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.005616, -7.3168955)
 
 [node name="Portal" parent="." index="14" unique_id=1780533909 instance=ExtResource("5_ecoof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.778366, 3.1032796, -7.8812666)
+next_level_path = "uid://3mael0samijo"
 
 [node name="Sketchfab_Scene2" parent="." index="15" unique_id=2080759714 instance=ExtResource("6_jhj1h")]
 transform = Transform3D(0.021650309, 0, 0, 0, 0.020099822, 0, 0, 0, 0.033142164, -0.023030281, 0, -3.754549)

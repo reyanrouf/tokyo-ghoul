@@ -11,6 +11,7 @@
 
 [node name="Player" parent="." index="9" unique_id=1082568507 instance=ExtResource("2_t04bp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2932434, 6)
+current_level = 10
 
 [node name="GameManager" parent="." index="10" unique_id=2113994985]
 script = ExtResource("3_tqox6")
@@ -33,6 +34,7 @@ theme_override_font_sizes/font_size = 64
 
 [node name="Portal" parent="." index="13" unique_id=1780533909 instance=ExtResource("4_eevo1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7398, 2.6520557, -4.9254646)
+is_final_level = true
 
 [node name="Enemy" parent="." index="14" unique_id=1080070714 instance=ExtResource("5_gog5g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3896966, -7.0780954)
